@@ -198,6 +198,8 @@
 ---
 
 ### 5.2.1 Diagrama de Casos de Uso (Explicación)
+<img width="1360" height="1760" alt="Diagrama de caso de uso (1)" src="https://github.com/user-attachments/assets/eb07fef6-9278-4c2b-954b-d1919801fb4e" />
+
 El sistema **SkillSwap 3.0** permite que el **Aprendiz** solicite clases y el **Mentor** las imparta.  
 La **Plataforma** valida **K-Tokens**, genera **contratos inteligentes**, y tras la votación de calidad en la **DAO/Comunidad**, la **Blockchain** ejecuta el contrato, libera tokens al mentor y emite NFTs al aprendiz.  
 Finalmente, se **actualizan los perfiles y reputaciones** y se envían **notificaciones automáticas**.
