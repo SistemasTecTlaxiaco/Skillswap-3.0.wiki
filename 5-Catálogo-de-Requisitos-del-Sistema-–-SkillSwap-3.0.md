@@ -197,21 +197,168 @@
 
 ---
 
-### 5.2.1 Diagrama de Casos de Uso
-*(Explicación breve ya incluida en versiones previas; ver sección de Casos de Uso.)*
+### 5.2.1 Diagrama de Casos de Uso (Explicación)
+El sistema **SkillSwap 3.0** permite que el **Aprendiz** solicite clases y el **Mentor** las imparta.  
+La **Plataforma** valida **K-Tokens**, genera **contratos inteligentes**, y tras la votación de calidad en la **DAO/Comunidad**, la **Blockchain** ejecuta el contrato, libera tokens al mentor y emite NFTs al aprendiz.  
+Finalmente, se **actualizan los perfiles y reputaciones** y se envían **notificaciones automáticas**.
 
 ---
 
 ### 5.2.2 Definición de Actores
-*(Sin cambios – Aprendiz, Mentor, DAO, Blockchain, Sistema.)*
+- **Aprendiz:** solicita clases, recibe NFTs.  
+- **Mentor:** ofrece clases y recibe K-Tokens.  
+- **DAO/Comunidad:** vota y aprueba calidad.  
+- **Blockchain:** ejecuta contratos, emite NFTs.  
+- **Plataforma:** gestiona lógica, validaciones y registros.
 
 ---
 
-### 5.2.3 Casos de Uso del Sistema
-*(Tablas RF-01 a RF-05 incluidas sin modificación, con formato completo de pasos y excepciones como se desarrolló anteriormente.)*
+### 5.2.3 Casos de uso del sistema — formato extendido
+
+(Se incluye cada tabla con estructura: *Objetivos asociados, Requisitos asociados, Descripción, Precondición, Secuencia normal, Postcondición, Excepciones, Rendimiento, Frecuencia esperada, Estabilidad, Comentarios.*)
 
 ---
 
+## RF–01 — Registrarse / Autenticarse
+| Campo | Contenido |
+|---|---|
+| **Objetivos asociados** | • Crear/validar cuentas y sesiones seguras |
+| **Requisitos asociados** | • RI–01 Perfiles de usuario • RI–05 Historial operativo |
+| **Descripción** | El sistema permite registrar una nueva cuenta o autenticar a un usuario existente para habilitar el uso de las funciones. :contentReference[oaicite:2]{index=2} |
+| **Precondición** | El usuario no está autenticado. |
+
+**Secuencia normal**
+| Paso | Acción |
+|---|---|
+| 1 | El usuario solicita registro o inicio de sesión. |
+| 2 | El sistema solicita correo y contraseña o redirige a SSO. |
+| 3 | El sistema valida credenciales y políticas (cuenta activa, 2FA si aplica). |
+| 4 | El sistema crea la sesión y carga el perfil. |
+
+**Postcondición**  
+Usuario autenticado con sesión activa.
+
+**Excepciones**
+| Paso | Acción |
+|---|---|
+| 2 | Credenciales inválidas. |
+| 3 | Cuenta desactivada. |
+| 3 | SSO no disponible. |
+
+**Rendimiento** Paso 3: ≤3s.  
+**Frecuencia esperada:** Alta (varias veces/día).  
+**Estabilidad:** Alta.  
+**Comentarios:** Registrar accesos para auditoría.  
+
+---
+
+## RF–02 — Buscar habilidad y Solicitar clase
+| Campo | Contenido |
+|---|---|
+| **Objetivos asociados** | • Emparejar Aprendiz–Mentor • Facilitar solicitud de clase |
+| **Requisitos asociados** | • RI–01 Perfiles • RI–05 Historial |
+| **Descripción** | El Aprendiz busca habilidades/mentores, configura fecha y modalidad, y envía una solicitud; el sistema notifica al mentor. |
+| **Precondición** | Usuario autenticado (RF–01). |
+
+**Secuencia normal**
+| Paso | Acción |
+|---|---|
+| 1 | Buscar habilidad con filtros (modalidad, reputación). |
+| 2 | Listar mentores disponibles. |
+| 3 | Seleccionar mentor y proponer fecha/modalidad. |
+| 4 | Registrar solicitud y enviar notificación. |
+
+**Postcondición**  
+Solicitud creada y visible.
+
+**Excepciones**
+| Paso | Acción |
+|---|---|
+| 1 | Sin resultados. |
+| 4 | Notificación fallida (reintento). |
+
+**Rendimiento:** ≤2s búsqueda.  
+**Frecuencia:** Media-Alta.  
+**Estabilidad:** Media.  
+**Comentarios:** Guardar trazabilidad.  
+
+---
+
+## RF–03 — Validar K-Tokens y Generar contrato inteligente
+| Campo | Contenido |
+|---|---|
+| **Objetivos asociados** | • Asegurar solvencia • Formalizar acuerdos |
+| **Requisitos asociados** | • RI–02 Tokens • RI–03 Contratos |
+| **Descripción** | Valida saldo, congela monto y genera contrato inteligente con términos acordados. |
+| **Precondición** | Solicitud aceptada. |
+
+**Secuencia normal**
+| Paso | Acción |
+|---|---|
+| 1 | Verificar saldo K-Tokens. |
+| 2 | Congelar monto. |
+| 3 | Generar contrato con términos (fecha, costo, participantes). |
+| 4 | Registrar contrato (estado: activado). |
+
+**Postcondición:** Contrato activado y tokens congelados.  
+**Excepciones:** Saldo insuficiente / error generación.  
+**Rendimiento:** ≤5s.  
+**Frecuencia:** Media.  
+**Estabilidad:** Media.  
+**Comentarios:** Guardar hash y auditoría.  
+
+---
+
+## RF–04 — Impartir clase, Confirmar recepción / calidad y Votación DAO
+| Campo | Contenido |
+|---|---|
+| **Objetivos asociados** | • Ejecutar la clase • Verificar calidad |
+| **Requisitos asociados** | • RI–05 Historial |
+| **Descripción** | El Mentor imparte la clase; el Aprendiz confirma calidad y la DAO vota el resultado. |
+| **Precondición** | Contrato activado y clase agendada. |
+
+**Secuencia normal**
+| Paso | Acción |
+|---|---|
+| 1 | Impartir clase. |
+| 2 | Registrar finalización. |
+| 3 | Confirmar recepción/calidad. |
+| 4 | DAO vota resultado. |
+
+**Postcondición:** Resultado listo para ejecutar contrato.  
+**Excepciones:** No-show / Falta quórum DAO.  
+**Rendimiento:** ≤3s registro.  
+**Frecuencia:** Media.  
+**Estabilidad:** Media.  
+**Comentarios:** Adjuntar evidencias.  
+
+---
+
+## RF–05 — Ejecutar contrato, Liberar K-Tokens y Emitir NFT
+| Campo | Contenido |
+|---|---|
+| **Objetivos asociados** | • Pago transparente • Certificación verificable |
+| **Requisitos asociados** | • RI–02 Tokens • RI–03 Contratos • RI–04 NFTs • RI–05 Historial |
+| **Descripción** | La Blockchain ejecuta el contrato, libera tokens y emite NFT de certificación. |
+| **Precondición** | Resultado aprobado (RF–04). |
+
+**Secuencia normal**
+| Paso | Acción |
+|---|---|
+| 1 | Orden on-chain de ejecución. |
+| 2 | Blockchain ejecuta y confirma tx. |
+| 3 | Liberar K-Tokens al mentor. |
+| 4 | Emitir NFT y registrar URI/txHash. |
+| 5 | Actualizar reputación/perfil y notificar. |
+
+**Postcondición:** Pago y NFT emitidos.  
+**Excepciones:** Error on-chain / gas insuficiente / NFT fallido.  
+**Rendimiento:** ≤60s con reintentos.  
+**Frecuencia:** Media.  
+**Estabilidad:** Media.  
+**Comentarios:** Vincular txHash en historial.  
+
+---
 ## 5.3 Requisitos No Funcionales (RNF)
 
 ### RNF–01 — Rendimiento
