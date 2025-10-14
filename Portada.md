@@ -17,5 +17,5 @@ El objetivo principal es crear una **comunidad colaborativa** donde los usuarios
 💡 *"Aprender compartiendo, enseñar creciendo — SkillSwap 3.0"*
 
 # lISTA D ECAMBIOS
-
+### 1.1
 
