@@ -1,452 +1,350 @@
-## 5.1 Requisitos de Almacenamiento de Información (RI)
-
-### RI–01 — Perfiles de Usuario
+### RF–06 — Editar Perfil de Usuario (Actualizar / Cancelar)
 
 | **Campo** | **Descripción** |
 |------------|----------------|
-| **Versión** | 1.0 (2025-10-13) |
-| **Autores** | Equipo SkillSwap 3.0 |
-| **Fuentes** | Documento PR6 – Proceso de Negocio Mejorado |
-| **Objetivos Asociados** | OBJ-01: Gestionar perfiles de usuarios (Aprendiz/Mentor) |
-| **Requisitos Asociados** | RF-01, RF-02, RF-04 |
-| **Descripción** | El sistema deberá almacenar la información de los usuarios registrados (aprendices y mentores) garantizando integridad y trazabilidad. |
-| **Datos Específicos** | • ID de usuario <br>• Nombre y apellidos <br>• Correo electrónico <br>• Habilidades a enseñar y aprender <br>• Reputación y badges <br>• Estado (activo/inactivo) |
-| **Intervalo Temporal** | Pasado y presente |
-| **Importancia** | Alta |
-| **Urgencia** | Alta |
-| **Estado** | En desarrollo |
-| **Estabilidad** | Alta |
-| **Comentarios** | Información crítica para la autenticación, reputación y emparejamiento de usuarios. |
-
----
-
-### RI–02 — Saldos y Movimientos de K-Tokens
-
-| **Campo** | **Descripción** |
-|------------|----------------|
-| **Versión** | 1.0 (2025-10-13) |
-| **Autores** | Equipo SkillSwap 3.0 |
-| **Fuentes** | Documento PR6 |
-| **Objetivos Asociados** | OBJ-02: Gestionar los K-Tokens de los usuarios |
-| **Requisitos Asociados** | RF-03, RF-05 |
-| **Descripción** | El sistema deberá almacenar los movimientos financieros relacionados con los K-Tokens, asegurando trazabilidad entre contratos y usuarios. |
-| **Datos Específicos** | • ID de movimiento <br>• Usuario origen/destino <br>• Monto <br>• Fecha/hora <br>• Motivo <br>• Hash de transacción |
-| **Intervalo Temporal** | Pasado y presente |
-| **Importancia** | Alta |
-| **Urgencia** | Alta |
-| **Estado** | En desarrollo |
-| **Estabilidad** | Alta |
-| **Comentarios** | Información fundamental para auditar las operaciones financieras y contratos inteligentes. |
-
----
-
-### RI–03 — Contratos Inteligentes
-
-| **Campo** | **Descripción** |
-|------------|----------------|
-| **Versión** | 1.0 (2025-10-13) |
-| **Autores** | Equipo SkillSwap 3.0 |
-| **Fuentes** | BPMN PR6 |
-| **Objetivos Asociados** | OBJ-03: Controlar la formalización de clases mediante contratos inteligentes |
-| **Requisitos Asociados** | RF-03, RF-05 |
-| **Descripción** | El sistema deberá almacenar los contratos generados entre aprendices y mentores, con estatus y hash de blockchain. |
-| **Datos Específicos** | • ID de contrato <br>• Participantes <br>• Fecha y costo <br>• Estado (borrador, activado, ejecutado) <br>• Hash on-chain |
-| **Intervalo Temporal** | Pasado y presente |
-| **Importancia** | Alta |
-| **Urgencia** | Media |
-| **Estado** | En desarrollo |
-| **Estabilidad** | Alta |
-| **Comentarios** | Permite garantizar transparencia y automatización del proceso de pago. |
-
----
-
-### RI–04 — Certificados NFT
-
-| **Campo** | **Descripción** |
-|------------|----------------|
-| **Versión** | 1.0 (2025-10-13) |
-| **Autores** | Equipo SkillSwap 3.0 |
-| **Fuentes** | Documento PR6 |
-| **Objetivos Asociados** | OBJ-04: Emitir certificaciones digitales |
-| **Requisitos Asociados** | RF-05 |
-| **Descripción** | El sistema almacenará los NFT emitidos a los aprendices como prueba verificable de haber completado una clase. |
-| **Datos Específicos** | • ID NFT <br>• TokenID <br>• Curso/clase <br>• Hash transacción <br>• URI metadatos <br>• Propietario actual |
-| **Intervalo Temporal** | Pasado y presente |
-| **Importancia** | Alta |
-| **Urgencia** | Media |
-| **Estado** | En desarrollo |
-| **Estabilidad** | Alta |
-| **Comentarios** | Garantiza la propiedad intelectual y la validez del aprendizaje obtenido. |
-
----
-
-### RI–05 — Historial Operativo
-
-| **Campo** | **Descripción** |
-|------------|----------------|
-| **Versión** | 1.0 (2025-10-13) |
+| **Versión** | 1.0 (2025-10-28) |
 | **Autores** | Equipo SkillSwap 3.0 |
 | **Fuentes** | PR6 – Proceso de Negocio Mejorado |
-| **Objetivos Asociados** | OBJ-05: Registrar toda la actividad del sistema |
-| **Requisitos Asociados** | RF-01 a RF-05 |
-| **Descripción** | El sistema deberá registrar todas las operaciones y eventos (clases, contratos, votaciones, reputación, notificaciones). |
-| **Datos Específicos** | • ID evento <br>• Tipo de operación <br>• Fecha/hora <br>• Usuario <br>• Resultado <br>• Observaciones |
-| **Intervalo Temporal** | Histórico completo |
-| **Importancia** | Alta |
-| **Urgencia** | Media |
-| **Estado** | En desarrollo |
-| **Estabilidad** | Alta |
-| **Comentarios** | Facilita auditorías y seguimiento de decisiones DAO. |
-
----
-
-## 5.2 Requisitos Funcionales (RF)
-
-### RF–01 — Registrarse / Autenticarse
-
-| **Campo** | **Descripción** |
-|------------|----------------|
-| **Versión** | 1.0 (2025-10-13) |
-| **Autores** | Equipo SkillSwap 3.0 |
-| **Fuentes** | Proceso de autenticación y control de acceso |
-| **Objetivos Asociados** | OBJ-06: Controlar el acceso al sistema |
+| **Objetivos Asociados** | OBJ-01: Gestionar perfiles de usuarios |
 | **Requisitos Asociados** | RI-01, RI-05 |
-| **Descripción** | Permite registrar y autenticar usuarios para iniciar sesión de manera segura. |
-| **Datos Específicos** | • Correo <br>• Contraseña cifrada <br>• ID de sesión <br>• Fecha/hora login/logout |
-| **Importancia** | Alta |
-| **Urgencia** | Alta |
-| **Estado** | En desarrollo |
-| **Estabilidad** | Alta |
-| **Comentarios** | Imprescindible para la seguridad general del sistema. |
-
----
-
-### RF–02 — Buscar Habilidad y Solicitar Clase
-
-| **Campo** | **Descripción** |
-|------------|----------------|
-| **Versión** | 1.0 (2025-10-13) |
-| **Autores** | Equipo SkillSwap 3.0 |
-| **Fuentes** | Documento PR6 |
-| **Objetivos Asociados** | OBJ-07: Facilitar el emparejamiento Aprendiz–Mentor |
-| **Requisitos Asociados** | RI-01, RI-05 |
-| **Descripción** | Permite buscar habilidades y enviar solicitudes de clase. |
-| **Datos Específicos** | • ID clase <br>• ID aprendiz <br>• ID mentor <br>• Fecha propuesta <br>• Modalidad <br>• Estado |
-| **Importancia** | Alta |
-| **Urgencia** | Media |
-| **Estado** | En desarrollo |
-| **Estabilidad** | Alta |
-| **Comentarios** | Mejora la experiencia de usuario al automatizar la búsqueda y solicitud. |
-
----
-
-### RF–03 — Validar K-Tokens y Generar Contrato Inteligente
-
-| **Campo** | **Descripción** |
-|------------|----------------|
-| **Versión** | 1.0 (2025-10-13) |
-| **Autores** | Equipo SkillSwap 3.0 |
-| **Fuentes** | PR6 – Contrato inteligente |
-| **Objetivos Asociados** | OBJ-08: Formalizar el intercambio de clases |
-| **Requisitos Asociados** | RI-02, RI-03 |
-| **Descripción** | Valida saldo, congela K-Tokens y genera contrato inteligente. |
-| **Datos Específicos** | • ID contrato <br>• Monto <br>• Hash <br>• Fecha emisión <br>• Estado |
-| **Importancia** | Alta |
-| **Urgencia** | Media |
-| **Estado** | En desarrollo |
-| **Estabilidad** | Alta |
-| **Comentarios** | Garantiza transparencia y trazabilidad. |
-
----
-
-### RF–04 — Impartir Clase y Confirmar Calidad
-
-| **Campo** | **Descripción** |
-|------------|----------------|
-| **Versión** | 1.0 (2025-10-13) |
-| **Autores** | Equipo SkillSwap 3.0 |
-| **Fuentes** | PR6 – Evaluación DAO |
-| **Objetivos Asociados** | OBJ-09: Controlar ejecución y validación de clase |
-| **Requisitos Asociados** | RI-05 |
-| **Descripción** | Permite impartir la clase, confirmar calidad y ejecutar votación DAO. |
-| **Datos Específicos** | • ID clase <br>• Fecha/hora <br>• Calificación <br>• Resultado votación |
-| **Importancia** | Alta |
-| **Urgencia** | Media |
-| **Estado** | En desarrollo |
-| **Estabilidad** | Alta |
-| **Comentarios** | Asegura la validez y calidad del aprendizaje recibido. |
-
----
-
-### RF–05 — Ejecutar Contrato, Liberar K-Tokens y Emitir NFT
-
-| **Campo** | **Descripción** |
-|------------|----------------|
-| **Versión** | 1.0 (2025-10-13) |
-| **Autores** | Equipo SkillSwap 3.0 |
-| **Fuentes** | PR6 – Blockchain |
-| **Objetivos Asociados** | OBJ-10: Automatizar pagos y certificaciones |
-| **Requisitos Asociados** | RI-02, RI-03, RI-04, RI-05 |
-| **Descripción** | Ejecuta contrato, libera K-Tokens y emite NFT de certificación. |
-| **Datos Específicos** | • ID contrato <br>• Hash ejecución <br>• Token liberado <br>• NFT emitido |
-| **Importancia** | Alta |
-| **Urgencia** | Alta |
-| **Estado** | En desarrollo |
-| **Estabilidad** | Alta |
-| **Comentarios** | Etapa final del proceso automatizado; asegura compensación y evidencia. |
-
----
-
-### 5.2.1 Diagrama de Casos de Uso (Explicación)
-
-
-El sistema **SkillSwap 3.0** permite que el **Aprendiz** solicite clases y el **Mentor** las imparta.  
-La **Plataforma** valida **K-Tokens**, genera **contratos inteligentes**, y tras la votación de calidad en la **DAO/Comunidad**, la **Blockchain** ejecuta el contrato, libera tokens al mentor y emite NFTs al aprendiz.  
-Finalmente, se **actualizan los perfiles y reputaciones** y se envían **notificaciones automáticas**.
-
----
-
-### 5.2.2 Definición de Actores
-- **Aprendiz:** solicita clases, recibe NFTs.  
-- **Mentor:** ofrece clases y recibe K-Tokens.  
-- **DAO/Comunidad:** vota y aprueba calidad.  
-- **Blockchain:** ejecuta contratos, emite NFTs.  
-- **Plataforma:** gestiona lógica, validaciones y registros.
-
----
-
-### 5.2.3 Casos de uso del sistema — formato extendido
-
-(Se incluye cada tabla con estructura: *Objetivos asociados, Requisitos asociados, Descripción, Precondición, Secuencia normal, Postcondición, Excepciones, Rendimiento, Frecuencia esperada, Estabilidad, Comentarios.*)
-
----
-
-## RF–01 — Registrarse / Autenticarse
-| Campo | Contenido |
-|---|---|
-| **Objetivos asociados** | • Crear/validar cuentas y sesiones seguras |
-| **Requisitos asociados** | • RI–01 Perfiles de usuario • RI–05 Historial operativo |
-| **Descripción** | El sistema permite registrar una nueva cuenta o autenticar a un usuario existente para habilitar el uso de las funciones. :contentReference[oaicite:2]{index=2} |
-| **Precondición** | El usuario no está autenticado. |
-
-**Secuencia normal**
-| Paso | Acción |
-|---|---|
-| 1 | El usuario solicita registro o inicio de sesión. |
-| 2 | El sistema solicita correo y contraseña o redirige a SSO. |
-| 3 | El sistema valida credenciales y políticas (cuenta activa, 2FA si aplica). |
-| 4 | El sistema crea la sesión y carga el perfil. |
-
-**Postcondición**  
-Usuario autenticado con sesión activa.
-
-**Excepciones**
-| Paso | Acción |
-|---|---|
-| 2 | Credenciales inválidas. |
-| 3 | Cuenta desactivada. |
-| 3 | SSO no disponible. |
-
-**Rendimiento** Paso 3: ≤3s.  
-**Frecuencia esperada:** Alta (varias veces/día).  
-**Estabilidad:** Alta.  
-**Comentarios:** Registrar accesos para auditoría.  
-
----
-
-## RF–02 — Buscar habilidad y Solicitar clase
-| Campo | Contenido |
-|---|---|
-| **Objetivos asociados** | • Emparejar Aprendiz–Mentor • Facilitar solicitud de clase |
-| **Requisitos asociados** | • RI–01 Perfiles • RI–05 Historial |
-| **Descripción** | El Aprendiz busca habilidades/mentores, configura fecha y modalidad, y envía una solicitud; el sistema notifica al mentor. |
-| **Precondición** | Usuario autenticado (RF–01). |
-
-**Secuencia normal**
-| Paso | Acción |
-|---|---|
-| 1 | Buscar habilidad con filtros (modalidad, reputación). |
-| 2 | Listar mentores disponibles. |
-| 3 | Seleccionar mentor y proponer fecha/modalidad. |
-| 4 | Registrar solicitud y enviar notificación. |
-
-**Postcondición**  
-Solicitud creada y visible.
-
-**Excepciones**
-| Paso | Acción |
-|---|---|
-| 1 | Sin resultados. |
-| 4 | Notificación fallida (reintento). |
-
-**Rendimiento:** ≤2s búsqueda.  
-**Frecuencia:** Media-Alta.  
-**Estabilidad:** Media.  
-**Comentarios:** Guardar trazabilidad.  
-
----
-
-## RF–03 — Validar K-Tokens y Generar contrato inteligente
-| Campo | Contenido |
-|---|---|
-| **Objetivos asociados** | • Asegurar solvencia • Formalizar acuerdos |
-| **Requisitos asociados** | • RI–02 Tokens • RI–03 Contratos |
-| **Descripción** | Valida saldo, congela monto y genera contrato inteligente con términos acordados. |
-| **Precondición** | Solicitud aceptada. |
-
-**Secuencia normal**
-| Paso | Acción |
-|---|---|
-| 1 | Verificar saldo K-Tokens. |
-| 2 | Congelar monto. |
-| 3 | Generar contrato con términos (fecha, costo, participantes). |
-| 4 | Registrar contrato (estado: activado). |
-
-**Postcondición:** Contrato activado y tokens congelados.  
-**Excepciones:** Saldo insuficiente / error generación.  
-**Rendimiento:** ≤5s.  
-**Frecuencia:** Media.  
-**Estabilidad:** Media.  
-**Comentarios:** Guardar hash y auditoría.  
-
----
-
-## RF–04 — Impartir clase, Confirmar recepción / calidad y Votación DAO
-| Campo | Contenido |
-|---|---|
-| **Objetivos asociados** | • Ejecutar la clase • Verificar calidad |
-| **Requisitos asociados** | • RI–05 Historial |
-| **Descripción** | El Mentor imparte la clase; el Aprendiz confirma calidad y la DAO vota el resultado. |
-| **Precondición** | Contrato activado y clase agendada. |
-
-**Secuencia normal**
-| Paso | Acción |
-|---|---|
-| 1 | Impartir clase. |
-| 2 | Registrar finalización. |
-| 3 | Confirmar recepción/calidad. |
-| 4 | DAO vota resultado. |
-
-**Postcondición:** Resultado listo para ejecutar contrato.  
-**Excepciones:** No-show / Falta quórum DAO.  
-**Rendimiento:** ≤3s registro.  
-**Frecuencia:** Media.  
-**Estabilidad:** Media.  
-**Comentarios:** Adjuntar evidencias.  
-
----
-
-## RF–05 — Ejecutar contrato, Liberar K-Tokens y Emitir NFT
-| Campo | Contenido |
-|---|---|
-| **Objetivos asociados** | • Pago transparente • Certificación verificable |
-| **Requisitos asociados** | • RI–02 Tokens • RI–03 Contratos • RI–04 NFTs • RI–05 Historial |
-| **Descripción** | La Blockchain ejecuta el contrato, libera tokens y emite NFT de certificación. |
-| **Precondición** | Resultado aprobado (RF–04). |
-
-**Secuencia normal**
-| Paso | Acción |
-|---|---|
-| 1 | Orden on-chain de ejecución. |
-| 2 | Blockchain ejecuta y confirma tx. |
-| 3 | Liberar K-Tokens al mentor. |
-| 4 | Emitir NFT y registrar URI/txHash. |
-| 5 | Actualizar reputación/perfil y notificar. |
-
-**Postcondición:** Pago y NFT emitidos.  
-**Excepciones:** Error on-chain / gas insuficiente / NFT fallido.  
-**Rendimiento:** ≤60s con reintentos.  
-**Frecuencia:** Media.  
-**Estabilidad:** Media.  
-**Comentarios:** Vincular txHash en historial.  
-
----
-## 5.3 Requisitos No Funcionales (RNF)
-
-### RNF–01 — Rendimiento
-
-| **Campo** | **Descripción** |
-|------------|----------------|
-| **Versión** | 1.0 (2025-10-13) |
-| **Autores** | Equipo SkillSwap 3.0 |
-| **Fuentes** | Documento PR6 |
-| **Objetivos Asociados** | OBJ-11: Optimizar tiempos de respuesta |
-| **Descripción** | El sistema deberá responder con eficiencia ante solicitudes múltiples. |
-| **Criterios de Aceptación** | Login y búsqueda <3s, generación de contrato <5s. |
-| **Importancia** | Alta |
-| **Urgencia** | Media |
-| **Estado** | En desarrollo |
-| **Estabilidad** | Alta |
-| **Comentarios** | Mejora la experiencia y reduce latencia en blockchain. |
-
----
-
-### RNF–02 — Disponibilidad
-
-| **Campo** | **Descripción** |
-|------------|----------------|
-| **Versión** | 1.0 (2025-10-13) |
-| **Autores** | Equipo SkillSwap 3.0 |
-| **Fuentes** | PR6 |
-| **Objetivos Asociados** | OBJ-12: Mantener disponibilidad 24/7 |
-| **Descripción** | El sistema debe garantizar accesibilidad continua. |
-| **Criterios de Aceptación** | Uptime ≥99.5%, mantenimiento planificado. |
-| **Importancia** | Alta |
-| **Urgencia** | Alta |
-| **Estado** | En desarrollo |
-| **Estabilidad** | Alta |
-| **Comentarios** | Critico para el uso global de la plataforma. |
-
----
-
-### RNF–03 — Seguridad y Privacidad
-
-| **Campo** | **Descripción** |
-|------------|----------------|
-| **Versión** | 1.0 (2025-10-13) |
-| **Autores** | Equipo SkillSwap 3.0 |
-| **Fuentes** | PR6 y buenas prácticas OWASP |
-| **Objetivos Asociados** | OBJ-13: Proteger datos y transacciones |
-| **Descripción** | Garantizar la confidencialidad, integridad y disponibilidad de datos. |
-| **Criterios de Aceptación** | TLS, cifrado, roles, control de sesiones, MFA opcional. |
-| **Importancia** | Alta |
-| **Urgencia** | Alta |
-| **Estado** | En desarrollo |
-| **Estabilidad** | Alta |
-| **Comentarios** | Cumplimiento con políticas de privacidad y RGPD. |
-
----
-
-### RNF–04 — Auditabilidad y Trazabilidad
-
-| **Campo** | **Descripción** |
-|------------|----------------|
-| **Versión** | 1.0 (2025-10-13) |
-| **Autores** | Equipo SkillSwap 3.0 |
-| **Fuentes** | PR6 |
-| **Objetivos Asociados** | OBJ-14: Mantener registro verificable de todas las acciones |
-| **Descripción** | El sistema deberá permitir rastrear cualquier acción del usuario o del sistema. |
-| **Criterios de Aceptación** | Logs firmados, sellado de tiempo y trazabilidad completa. |
-| **Importancia** | Alta |
-| **Urgencia** | Media |
-| **Estado** | En desarrollo |
-| **Estabilidad** | Alta |
-| **Comentarios** | Esencial para auditorías e investigaciones de calidad. |
-
----
-
-### RNF–05 — Usabilidad y Accesibilidad
-
-| **Campo** | **Descripción** |
-|------------|----------------|
-| **Versión** | 1.0 (2025-10-13) |
-| **Autores** | Equipo SkillSwap 3.0 |
-| **Fuentes** | PR6, WCAG 2.1 |
-| **Objetivos Asociados** | OBJ-15: Asegurar accesibilidad a todo tipo de usuario |
-| **Descripción** | El sistema debe ser intuitivo, accesible y funcional desde dispositivos diversos. |
-| **Criterios de Aceptación** | Interfaz responsive, legible, compatible con lectores de pantalla. |
+| **Descripción** | Permite a los usuarios editar sus datos personales, habilidades y preferencias, con opción de **Actualizar** o **Cancelar** los cambios. |
 | **Importancia** | Media |
 | **Urgencia** | Media |
 | **Estado** | En desarrollo |
 | **Estabilidad** | Alta |
-| **Comentarios** | Cumplimiento con estándares de accesibilidad nivel AA. |
+| **Comentarios** | Mejora la personalización y mantiene datos actualizados. |
+
+---
+
+### RF–07 — Sistema de Mensajería Interna
+
+| **Campo** | **Descripción** |
+|------------|----------------|
+| **Versión** | 1.0 (2025-10-28) |
+| **Autores** | Equipo SkillSwap 3.0 |
+| **Fuentes** | PR6 |
+| **Objetivos Asociados** | OBJ-07: Facilitar comunicación Aprendiz–Mentor |
+| **Requisitos Asociados** | RI-05 |
+| **Descripción** | Permite el envío de mensajes directos entre aprendices y mentores antes y después de una clase. |
+| **Importancia** | Alta |
+| **Urgencia** | Media |
+| **Estado** | En desarrollo |
+| **Estabilidad** | Alta |
+| **Comentarios** | Debe incluir cifrado de extremo a extremo y registro de actividad. |
+
+---
+
+### RF–08 — Sistema de Notificaciones
+
+| **Campo** | **Descripción** |
+|------------|----------------|
+| **Versión** | 1.0 (2025-10-28) |
+| **Autores** | Equipo SkillSwap 3.0 |
+| **Fuentes** | PR6 – Eventos de plataforma |
+| **Objetivos Asociados** | OBJ-09: Mantener informados a los usuarios |
+| **Requisitos Asociados** | RI-05 |
+| **Descripción** | Genera notificaciones automáticas sobre solicitudes, clases, contratos y votaciones DAO. |
+| **Importancia** | Alta |
+| **Urgencia** | Alta |
+| **Estado** | En desarrollo |
+| **Estabilidad** | Alta |
+| **Comentarios** | Puede usarse vía app, correo o web push. |
+
+---
+
+### RF–09 — Sistema de Reputación y Badges
+
+| **Campo** | **Descripción** |
+|------------|----------------|
+| **Versión** | 1.0 (2025-10-28) |
+| **Autores** | Equipo SkillSwap 3.0 |
+| **Fuentes** | PR6 – DAO y evaluación |
+| **Objetivos Asociados** | OBJ-03: Gestionar reputación |
+| **Requisitos Asociados** | RI-01, RI-05 |
+| **Descripción** | Asigna puntuaciones y distintivos a usuarios con base en votaciones, puntualidad y calidad de enseñanza. |
+| **Importancia** | Alta |
+| **Urgencia** | Media |
+| **Estado** | En desarrollo |
+| **Estabilidad** | Alta |
+| **Comentarios** | Incentiva participación y calidad. |
+
+---
+
+### RF–10 — Recuperar Contraseña / MFA
+
+| **Campo** | **Descripción** |
+|------------|----------------|
+| **Versión** | 1.0 (2025-10-28) |
+| **Autores** | Equipo SkillSwap 3.0 |
+| **Fuentes** | Autenticación segura |
+| **Objetivos Asociados** | OBJ-06: Controlar acceso |
+| **Requisitos Asociados** | RI-01 |
+| **Descripción** | Permite recuperar acceso mediante correo verificado y autenticación multifactor. |
+| **Importancia** | Alta |
+| **Urgencia** | Alta |
+| **Estado** | En desarrollo |
+| **Estabilidad** | Alta |
+| **Comentarios** | Cumple estándares OWASP A-2025. |
+
+---
+
+### RF–11 — Panel de Control del Usuario
+
+| **Campo** | **Descripción** |
+|------------|----------------|
+| **Versión** | 1.0 (2025-10-28) |
+| **Autores** | Equipo SkillSwap 3.0 |
+| **Fuentes** | PR6 – UI/UX |
+| **Objetivos Asociados** | OBJ-02: Centralizar información personal |
+| **Requisitos Asociados** | RI-01, RI-05 |
+| **Descripción** | Muestra en un tablero las clases activas, contratos, reputación y saldo de K-Tokens. |
+| **Importancia** | Media |
+| **Urgencia** | Media |
+| **Estado** | En desarrollo |
+| **Estabilidad** | Alta |
+| **Comentarios** | Optimizado para vista web y móvil. |
+
+---
+
+### RF–12 — Filtrado Avanzado de Búsqueda
+
+| **Campo** | **Descripción** |
+|------------|----------------|
+| **Versión** | 1.0 (2025-10-28) |
+| **Autores** | Equipo SkillSwap 3.0 |
+| **Fuentes** | PR6 – Matching Engine |
+| **Objetivos Asociados** | OBJ-07: Facilitar emparejamiento |
+| **Requisitos Asociados** | RI-01 |
+| **Descripción** | Permite buscar mentores y habilidades usando filtros de nivel, idioma, costo o reputación. |
+| **Importancia** | Media |
+| **Urgencia** | Media |
+| **Estado** | En desarrollo |
+| **Estabilidad** | Alta |
+| **Comentarios** | Mejora precisión y UX. |
+
+---
+
+### RF–13 — Gestión de Calendario
+
+| **Campo** | **Descripción** |
+|------------|----------------|
+| **Versión** | 1.0 (2025-10-28) |
+| **Autores** | Equipo SkillSwap 3.0 |
+| **Fuentes** | PR6 – Agendamiento |
+| **Objetivos Asociados** | OBJ-09: Organizar clases |
+| **Requisitos Asociados** | RI-01, RI-05 |
+| **Descripción** | Sincroniza clases con calendario del usuario (Google Calendar / iCal) y muestra recordatorios. |
+| **Importancia** | Media |
+| **Urgencia** | Media |
+| **Estado** | En desarrollo |
+| **Estabilidad** | Alta |
+| **Comentarios** | Integra notificaciones automáticas. |
+
+---
+
+### RF–14 — Sistema de Soporte y Feedback
+
+| **Campo** | **Descripción** |
+|------------|----------------|
+| **Versión** | 1.0 (2025-10-28) |
+| **Autores** | Equipo SkillSwap 3.0 |
+| **Fuentes** | PR6 – Atención al usuario |
+| **Objetivos Asociados** | OBJ-14: Mejorar soporte |
+| **Requisitos Asociados** | RI-05 |
+| **Descripción** | Permite a los usuarios enviar incidencias o sugerencias mediante formulario y seguimiento. |
+| **Importancia** | Media |
+| **Urgencia** | Media |
+| **Estado** | En desarrollo |
+| **Estabilidad** | Alta |
+| **Comentarios** | Genera ticket y notificación automática. |
+
+---
+
+### RF–15 — Exportar Historial y Certificados
+
+| **Campo** | **Descripción** |
+|------------|----------------|
+| **Versión** | 1.0 (2025-10-28) |
+| **Autores** | Equipo SkillSwap 3.0 |
+| **Fuentes** | PR6 – Módulo Blockchain |
+| **Objetivos Asociados** | OBJ-10: Evidencia de aprendizaje |
+| **Requisitos Asociados** | RI-04, RI-05 |
+| **Descripción** | Permite exportar certificados NFT y reportes de historial en formato PDF o JSON verificable. |
+| **Importancia** | Alta |
+| **Urgencia** | Media |
+| **Estado** | En desarrollo |
+| **Estabilidad** | Alta |
+| **Comentarios** | Útil para auditorías o validación académica. |
+
+---
+
+## 5.3 Requisitos No Funcionales (RNF)
+
+### RNF–06 — Compatibilidad Multiplataforma
+
+| **Campo** | **Descripción** |
+|------------|----------------|
+| **Versión** | 1.0 (2025-10-28) |
+| **Autores** | Equipo SkillSwap 3.0 |
+| **Fuentes** | PR6 – Interfaz |
+| **Objetivos Asociados** | OBJ-16: Acceso desde cualquier dispositivo |
+| **Descripción** | La plataforma debe funcionar correctamente en navegadores modernos y móviles (Android/iOS). |
+| **Criterios de Aceptación** | Chrome ≥ v110, Firefox ≥ v100, Safari ≥16, Android 12+, iOS 15+. |
+| **Importancia** | Media |
+| **Urgencia** | Media |
+| **Estado** | En desarrollo |
+| **Estabilidad** | Alta |
+| **Comentarios** | Requiere pruebas cruzadas en dispositivos reales. |
+
+---
+
+### RNF–07 — Escalabilidad
+| **Campo** | **Descripción** |
+|------------|----------------|
+| **Versión** | 1.0 (2025-10-28) |
+| **Autores** | Equipo SkillSwap 3.0 |
+| **Fuentes** | PR6 |
+| **Objetivos Asociados** | OBJ-17: Crecimiento sostenible |
+| **Descripción** | El sistema deberá soportar incremento de usuarios y transacciones sin pérdida de rendimiento. |
+| **Criterios de Aceptación** | Soportar +5000 usuarios concurrentes sin degradación >10%. |
+| **Importancia** | Alta |
+| **Urgencia** | Media |
+| **Estado** | En desarrollo |
+| **Estabilidad** | Alta |
+| **Comentarios** | Escalamiento horizontal en microservicios. |
+
+---
+
+### RNF–08 — Mantenibilidad
+| **Campo** | **Descripción** |
+|------------|----------------|
+| **Versión** | 1.0 (2025-10-28) |
+| **Autores** | Equipo SkillSwap 3.0 |
+| **Fuentes** | PR6 |
+| **Objetivos Asociados** | OBJ-18: Facilitar mantenimiento |
+| **Descripción** | El código y documentación deben permitir correcciones y mejoras rápidas. |
+| **Criterios de Aceptación** | Documentación ≥80 %, tests unitarios ≥70 %. |
+| **Importancia** | Media |
+| **Urgencia** | Media |
+| **Estado** | En desarrollo |
+| **Estabilidad** | Alta |
+| **Comentarios** | Basado en CI/CD y versionado semántico. |
+
+---
+
+### RNF–09 — Respaldo y Recuperación
+| **Campo** | **Descripción** |
+|------------|----------------|
+| **Versión** | 1.0 (2025-10-28) |
+| **Autores** | Equipo SkillSwap 3.0 |
+| **Fuentes** | PR6 – Infraestructura |
+| **Objetivos Asociados** | OBJ-19: Prevenir pérdida de datos |
+| **Descripción** | Copias automáticas de seguridad y plan de recuperación ante fallos. |
+| **Criterios de Aceptación** | Backup diario y restauración ≤1 h. |
+| **Importancia** | Alta |
+| **Urgencia** | Alta |
+| **Estado** | En desarrollo |
+| **Estabilidad** | Alta |
+| **Comentarios** | Uso de almacenamiento redundante. |
+
+---
+
+### RNF–10 — Interoperabilidad
+| **Campo** | **Descripción** |
+|------------|----------------|
+| **Versión** | 1.0 (2025-10-28) |
+| **Autores** | Equipo SkillSwap 3.0 |
+| **Fuentes** | PR6 |
+| **Objetivos Asociados** | OBJ-20: Integrarse con servicios externos |
+| **Descripción** | Compatible con APIs externas, blockchain y wallets. |
+| **Criterios de Aceptación** | REST/JSON + OAuth 2.0. |
+| **Importancia** | Alta |
+| **Urgencia** | Media |
+| **Estado** | En desarrollo |
+| **Estabilidad** | Alta |
+| **Comentarios** | Uso de API Gateway seguro. |
+
+---
+
+### RNF–11 — Portabilidad
+| **Campo** | **Descripción** |
+|------------|----------------|
+| **Versión** | 1.0 (2025-10-28) |
+| **Autores** | Equipo SkillSwap 3.0 |
+| **Fuentes** | PR6 |
+| **Objetivos Asociados** | OBJ-21: Despliegue multiplataforma |
+| **Descripción** | Ejecutable en Linux y Windows sin cambios de código. |
+| **Criterios de Aceptación** | Docker universal y configuración por variables. |
+| **Importancia** | Media |
+| **Urgencia** | Baja |
+| **Estado** | En desarrollo |
+| **Estabilidad** | Alta |
+| **Comentarios** | Despliegue en Docker/Kubernetes. |
+
+---
+
+### RNF–12 — Tolerancia a Fallos
+| **Campo** | **Descripción** |
+|------------|----------------|
+| **Versión** | 1.0 (2025-10-28) |
+| **Autores** | Equipo SkillSwap 3.0 |
+| **Fuentes** | PR6 |
+| **Objetivos Asociados** | OBJ-22: Garantizar continuidad |
+| **Descripción** | La arquitectura debe seguir operando ante fallos parciales. |
+| **Criterios de Aceptación** | Uptime ≥99.8 %, failover automático. |
+| **Importancia** | Alta |
+| **Urgencia** | Alta |
+| **Estado** | En desarrollo |
+| **Estabilidad** | Alta |
+| **Comentarios** | Clustering y balanceo. |
+
+---
+
+### RNF–13 — Localización y Multilenguaje
+| **Campo** | **Descripción** |
+|------------|----------------|
+| **Versión** | 1.0 (2025-10-28) |
+| **Autores** | Equipo SkillSwap 3.0 |
+| **Fuentes** | PR6 – Internacionalización |
+| **Objetivos Asociados** | OBJ-23: Alcance global |
+| **Descripción** | Soporta varios idiomas y formatos regionales. |
+| **Criterios de Aceptación** | Español / Inglés / Francés. |
+| **Importancia** | Media |
+| **Urgencia** | Baja |
+| **Estado** | En desarrollo |
+| **Estabilidad** | Alta |
+| **Comentarios** | Archivos de traducción JSON. |
+
+---
+
+### RNF–14 — Eficiencia Energética
+| **Campo** | **Descripción** |
+|------------|----------------|
+| **Versión** | 1.0 (2025-10-28) |
+| **Autores** | Equipo SkillSwap 3.0 |
+| **Fuentes** | PR6 – Sostenibilidad |
+| **Objetivos Asociados** | OBJ-24: Reducir consumo de recursos |
+| **Descripción** | Optimiza procesos para minimizar uso de CPU y red. |
+| **Criterios de Aceptación** | CPU ≤50 % bajo carga media. |
+| **Importancia** | Media |
+| **Urgencia** | Baja |
+| **Estado** | En desarrollo |
+| **Estabilidad** | Alta |
+| **Comentarios** | Basado en buenas prácticas Green IT. |
+
+---
+
+### RNF–15 — Cumplimiento Normativo
+| **Campo** | **Descripción** |
+|------------|----------------|
+| **Versión** | 1.0 (2025-10-28) |
+| **Autores** | Equipo SkillSwap 3.0 |
+| **Fuentes** | PR6 – Legal y Privacidad |
+| **Objetivos Asociados** | OBJ-25: Cumplir normas de protección de datos |
+| **Descripción** | Cumple con RGPD, LOPD y normativas blockchain. |
+| **Criterios de Aceptación** | Consentimiento explícito y eliminación segura. |
+| **Importancia** | Alta |
+| **Urgencia** | Alta |
+| **Estado** | En desarrollo |
+| **Estabilidad** | Alta |
+| **Comentarios** | Supervisado por oficial de privacidad. |
