@@ -1,180 +1,202 @@
-### RF–06 — Editar Perfil de Usuario (Actualizar / Cancelar)
+## 5.2 Requisitos Funcionales (RF)
+
+---
+
+### RF–06 — Información para Editar Perfil de Usuario (Actualizar / Cancelar)
 
 | **Campo** | **Descripción** |
 |------------|----------------|
-| **Versión** | 1.0 (2025-10-28) |
+| **Versión** | 1.1 (2025-10-28) |
 | **Autores** | Equipo SkillSwap 3.0 |
 | **Fuentes** | PR6 – Proceso de Negocio Mejorado |
-| **Objetivos Asociados** | OBJ-01: Gestionar perfiles de usuarios |
+| **Objetivos Asociados** | OBJ-01: Gestionar registro y actualización de usuarios |
 | **Requisitos Asociados** | RI-01, RI-05 |
-| **Descripción** | Permite a los usuarios editar sus datos personales, habilidades y preferencias, con opción de **Actualizar** o **Cancelar** los cambios. |
+| **Descripción** | Información que permite al usuario modificar sus datos personales, habilidades o preferencias, con opciones de **Actualizar** o **Cancelar** los cambios realizados. |
 | **Importancia** | Media |
 | **Urgencia** | Media |
 | **Estado** | En desarrollo |
 | **Estabilidad** | Alta |
-| **Comentarios** | Mejora la personalización y mantiene datos actualizados. |
+| **Comentarios** | Garantiza que los datos estén siempre actualizados y editables de forma segura. |
 
 ---
 
-### RF–07 — Sistema de Mensajería Interna
+### RF–07 — Información para Votación de Clase
 
 | **Campo** | **Descripción** |
 |------------|----------------|
 | **Versión** | 1.0 (2025-10-28) |
 | **Autores** | Equipo SkillSwap 3.0 |
-| **Fuentes** | PR6 |
-| **Objetivos Asociados** | OBJ-07: Facilitar comunicación Aprendiz–Mentor |
-| **Requisitos Asociados** | RI-05 |
-| **Descripción** | Permite el envío de mensajes directos entre aprendices y mentores antes y después de una clase. |
+| **Fuentes** | PR6 – DAO y Evaluación |
+| **Objetivos Asociados** | OBJ-03: Gestionar reputación |
+| **Requisitos Asociados** | RI-04, RI-05 |
+| **Descripción** | Información que permite emitir votaciones sobre clases finalizadas, valorando desempeño, puntualidad y calidad del mentor o aprendiz. |
+| **Importancia** | Alta |
+| **Urgencia** | Alta |
+| **Estado** | En desarrollo |
+| **Estabilidad** | Alta |
+| **Comentarios** | Los votos actualizan la reputación y generan insignias automáticas. |
+
+---
+
+### RF–08 — Información para Cancelar Clase
+
+| **Campo** | **Descripción** |
+|------------|----------------|
+| **Versión** | 1.0 (2025-10-28) |
+| **Autores** | Equipo SkillSwap 3.0 |
+| **Fuentes** | PR6 – Gestión de Clases |
+| **Objetivos Asociados** | OBJ-09: Organizar clases |
+| **Requisitos Asociados** | RI-02, RI-05 |
+| **Descripción** | Información que permite cancelar una clase programada, notificando al participante afectado y liberando los recursos o tokens asociados. |
 | **Importancia** | Alta |
 | **Urgencia** | Media |
 | **Estado** | En desarrollo |
 | **Estabilidad** | Alta |
-| **Comentarios** | Debe incluir cifrado de extremo a extremo y registro de actividad. |
+| **Comentarios** | Incluye verificación previa y registro del motivo de cancelación. |
 
 ---
 
-### RF–08 — Sistema de Notificaciones
+### RF–09 — Información del Sistema de Mensajería Interna
 
 | **Campo** | **Descripción** |
 |------------|----------------|
-| **Versión** | 1.0 (2025-10-28) |
+| **Versión** | 1.1 (2025-10-28) |
 | **Autores** | Equipo SkillSwap 3.0 |
-| **Fuentes** | PR6 – Eventos de plataforma |
+| **Fuentes** | PR6 – Comunicación |
+| **Objetivos Asociados** | OBJ-04: Gestionar comunicación entre usuarios |
+| **Requisitos Asociados** | RI-05 |
+| **Descripción** | Información que permite enviar y recibir mensajes entre mentores y aprendices antes, durante o después de una clase. |
+| **Importancia** | Alta |
+| **Urgencia** | Media |
+| **Estado** | En desarrollo |
+| **Estabilidad** | Alta |
+| **Comentarios** | Implementa cifrado y registro de actividad para auditoría. |
+
+---
+
+### RF–10 — Información del Sistema de Notificaciones
+
+| **Campo** | **Descripción** |
+|------------|----------------|
+| **Versión** | 1.1 (2025-10-28) |
+| **Autores** | Equipo SkillSwap 3.0 |
+| **Fuentes** | PR6 – Eventos de Plataforma |
 | **Objetivos Asociados** | OBJ-09: Mantener informados a los usuarios |
 | **Requisitos Asociados** | RI-05 |
-| **Descripción** | Genera notificaciones automáticas sobre solicitudes, clases, contratos y votaciones DAO. |
+| **Descripción** | Información que genera alertas automáticas sobre solicitudes, clases, cancelaciones y votaciones DAO. |
 | **Importancia** | Alta |
 | **Urgencia** | Alta |
 | **Estado** | En desarrollo |
 | **Estabilidad** | Alta |
-| **Comentarios** | Puede usarse vía app, correo o web push. |
+| **Comentarios** | Disponible vía web push, correo o notificaciones móviles. |
 
 ---
 
-### RF–09 — Sistema de Reputación y Badges
+### RF–11 — Información del Sistema de Reputación y Badges
 
 | **Campo** | **Descripción** |
 |------------|----------------|
-| **Versión** | 1.0 (2025-10-28) |
+| **Versión** | 1.1 (2025-10-28) |
 | **Autores** | Equipo SkillSwap 3.0 |
-| **Fuentes** | PR6 – DAO y evaluación |
+| **Fuentes** | PR6 – DAO y Evaluación |
 | **Objetivos Asociados** | OBJ-03: Gestionar reputación |
 | **Requisitos Asociados** | RI-01, RI-05 |
-| **Descripción** | Asigna puntuaciones y distintivos a usuarios con base en votaciones, puntualidad y calidad de enseñanza. |
+| **Descripción** | Información que asigna puntuaciones, logros o insignias a los usuarios según evaluaciones y desempeño. |
 | **Importancia** | Alta |
 | **Urgencia** | Media |
 | **Estado** | En desarrollo |
 | **Estabilidad** | Alta |
-| **Comentarios** | Incentiva participación y calidad. |
+| **Comentarios** | Incentiva la calidad y el compromiso de los participantes. |
 
 ---
 
-### RF–10 — Recuperar Contraseña / MFA
+### RF–12 — Información para Filtrado Avanzado de Búsqueda
 
 | **Campo** | **Descripción** |
 |------------|----------------|
-| **Versión** | 1.0 (2025-10-28) |
-| **Autores** | Equipo SkillSwap 3.0 |
-| **Fuentes** | Autenticación segura |
-| **Objetivos Asociados** | OBJ-06: Controlar acceso |
-| **Requisitos Asociados** | RI-01 |
-| **Descripción** | Permite recuperar acceso mediante correo verificado y autenticación multifactor. |
-| **Importancia** | Alta |
-| **Urgencia** | Alta |
-| **Estado** | En desarrollo |
-| **Estabilidad** | Alta |
-| **Comentarios** | Cumple estándares OWASP A-2025. |
-
----
-
-### RF–11 — Panel de Control del Usuario
-
-| **Campo** | **Descripción** |
-|------------|----------------|
-| **Versión** | 1.0 (2025-10-28) |
-| **Autores** | Equipo SkillSwap 3.0 |
-| **Fuentes** | PR6 – UI/UX |
-| **Objetivos Asociados** | OBJ-02: Centralizar información personal |
-| **Requisitos Asociados** | RI-01, RI-05 |
-| **Descripción** | Muestra en un tablero las clases activas, contratos, reputación y saldo de K-Tokens. |
-| **Importancia** | Media |
-| **Urgencia** | Media |
-| **Estado** | En desarrollo |
-| **Estabilidad** | Alta |
-| **Comentarios** | Optimizado para vista web y móvil. |
-
----
-
-### RF–12 — Filtrado Avanzado de Búsqueda
-
-| **Campo** | **Descripción** |
-|------------|----------------|
-| **Versión** | 1.0 (2025-10-28) |
+| **Versión** | 1.1 (2025-10-28) |
 | **Autores** | Equipo SkillSwap 3.0 |
 | **Fuentes** | PR6 – Matching Engine |
-| **Objetivos Asociados** | OBJ-07: Facilitar emparejamiento |
+| **Objetivos Asociados** | OBJ-02: Gestionar intercambio de habilidades |
 | **Requisitos Asociados** | RI-01 |
-| **Descripción** | Permite buscar mentores y habilidades usando filtros de nivel, idioma, costo o reputación. |
+| **Descripción** | Información que permite buscar habilidades o mentores mediante filtros como idioma, nivel, reputación o costo. |
 | **Importancia** | Media |
 | **Urgencia** | Media |
 | **Estado** | En desarrollo |
 | **Estabilidad** | Alta |
-| **Comentarios** | Mejora precisión y UX. |
+| **Comentarios** | Mejora la precisión del emparejamiento y la experiencia de búsqueda. |
 
 ---
 
-### RF–13 — Gestión de Calendario
+### RF–13 — Información para Gestión de Calendario
 
 | **Campo** | **Descripción** |
 |------------|----------------|
-| **Versión** | 1.0 (2025-10-28) |
+| **Versión** | 1.1 (2025-10-28) |
 | **Autores** | Equipo SkillSwap 3.0 |
 | **Fuentes** | PR6 – Agendamiento |
 | **Objetivos Asociados** | OBJ-09: Organizar clases |
 | **Requisitos Asociados** | RI-01, RI-05 |
-| **Descripción** | Sincroniza clases con calendario del usuario (Google Calendar / iCal) y muestra recordatorios. |
+| **Descripción** | Información que sincroniza las clases y recordatorios con el calendario personal del usuario (Google Calendar / iCal). |
 | **Importancia** | Media |
 | **Urgencia** | Media |
 | **Estado** | En desarrollo |
 | **Estabilidad** | Alta |
-| **Comentarios** | Integra notificaciones automáticas. |
+| **Comentarios** | Permite notificaciones automáticas de inicio o cambio de clase. |
 
 ---
 
-### RF–14 — Sistema de Soporte y Feedback
+### RF–14 — Información del Sistema de Soporte y Feedback
 
 | **Campo** | **Descripción** |
 |------------|----------------|
-| **Versión** | 1.0 (2025-10-28) |
+| **Versión** | 1.1 (2025-10-28) |
 | **Autores** | Equipo SkillSwap 3.0 |
-| **Fuentes** | PR6 – Atención al usuario |
+| **Fuentes** | PR6 – Atención al Usuario |
 | **Objetivos Asociados** | OBJ-14: Mejorar soporte |
 | **Requisitos Asociados** | RI-05 |
-| **Descripción** | Permite a los usuarios enviar incidencias o sugerencias mediante formulario y seguimiento. |
+| **Descripción** | Información que permite registrar incidencias, sugerencias y dar seguimiento a solicitudes de ayuda. |
 | **Importancia** | Media |
 | **Urgencia** | Media |
 | **Estado** | En desarrollo |
 | **Estabilidad** | Alta |
-| **Comentarios** | Genera ticket y notificación automática. |
+| **Comentarios** | Genera un ticket y envía confirmación al usuario. |
 
 ---
 
-### RF–15 — Exportar Historial y Certificados
+### RF–15 — Información para Exportar Historial y Certificados
 
 | **Campo** | **Descripción** |
 |------------|----------------|
-| **Versión** | 1.0 (2025-10-28) |
+| **Versión** | 1.1 (2025-10-28) |
 | **Autores** | Equipo SkillSwap 3.0 |
 | **Fuentes** | PR6 – Módulo Blockchain |
-| **Objetivos Asociados** | OBJ-10: Evidencia de aprendizaje |
+| **Objetivos Asociados** | OBJ-10: Evidenciar aprendizaje |
 | **Requisitos Asociados** | RI-04, RI-05 |
-| **Descripción** | Permite exportar certificados NFT y reportes de historial en formato PDF o JSON verificable. |
+| **Descripción** | Información que permite generar certificados NFT o reportes de historial académico en formato PDF o JSON verificable. |
 | **Importancia** | Alta |
 | **Urgencia** | Media |
 | **Estado** | En desarrollo |
 | **Estabilidad** | Alta |
-| **Comentarios** | Útil para auditorías o validación académica. |
+| **Comentarios** | Aporta trazabilidad y validación descentralizada. |
+
+
+---
+### RF–16 — Información del Sistema de K–Tokens
+
+| **Campo** | **Descripción** |
+|------------|----------------|
+| **Versión** | 1.0 (2025-10-28) |
+| **Autores** | Equipo SkillSwap 3.0 |
+| **Fuentes** | PR6 – Economía Interna |
+| **Objetivos Asociados** | OBJ-12: Gestionar recompensas y transacciones |
+| **Requisitos Asociados** | RI-02, RI-05 |
+| **Descripción** | Información que administra el uso de K–Tokens dentro de la plataforma para recompensas, pagos, bonificaciones o participación en votaciones DAO. |
+| **Importancia** | Alta |
+| **Urgencia** | Media |
+| **Estado** | En desarrollo |
+| **Estabilidad** | Alta |
+| **Comentarios** | Registra saldos, movimientos y canjes de tokens. |
 
 ---
 
