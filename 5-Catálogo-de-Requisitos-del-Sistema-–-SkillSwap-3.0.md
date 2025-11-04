@@ -102,380 +102,465 @@
 
 ## 5.2 Requisitos Funcionales (RF)
 
-### RF–01 — Registrarse / Autenticarse
+## RF–01 — Registrarse / Autenticarse
 
-| **Campo** | **Descripción** |
-|------------|----------------|
-| **Versión** | 1.0 (2025-10-13) |
-| **Autores** | Equipo SkillSwap 3.0 |
-| **Fuentes** | Proceso de autenticación y control de acceso |
-| **Objetivos Asociados** | OBJ-06: Controlar el acceso al sistema |
-| **Requisitos Asociados** | RI-01, RI-05 |
-| **Descripción** | Permite registrar y autenticar usuarios para iniciar sesión de manera segura. |
-| **Datos Específicos** | • Correo <br>• Contraseña cifrada <br>• ID de sesión <br>• Fecha/hora login/logout |
-| **Importancia** | Alta |
-| **Urgencia** | Alta |
-| **Estado** | En desarrollo |
-| **Estabilidad** | Alta |
-| **Comentarios** | Imprescindible para la seguridad general del sistema. |
+**Objetivos asociados**  
+• OBJ-06 Controlar el acceso al sistema  
 
----
+**Requisitos asociados**  
+• RI-01 Perfiles de usuario • RI-05 Historial operativo  
 
-### RF–02 — Buscar Habilidad y Solicitar Clase
+**Descripción**  
+El sistema permitirá registrar una nueva cuenta o autenticar a un usuario existente para habilitar el uso seguro de la plataforma.  
 
-| **Campo** | **Descripción** |
-|------------|----------------|
-| **Versión** | 1.0 (2025-10-13) |
-| **Autores** | Equipo SkillSwap 3.0 |
-| **Fuentes** | Documento PR6 |
-| **Objetivos Asociados** | OBJ-07: Facilitar el emparejamiento Aprendiz–Mentor |
-| **Requisitos Asociados** | RI-01, RI-05 |
-| **Descripción** | Permite buscar habilidades y enviar solicitudes de clase. |
-| **Datos Específicos** | • ID clase <br>• ID aprendiz <br>• ID mentor <br>• Fecha propuesta <br>• Modalidad <br>• Estado |
-| **Importancia** | Alta |
-| **Urgencia** | Media |
-| **Estado** | En desarrollo |
-| **Estabilidad** | Alta |
-| **Comentarios** | Mejora la experiencia de usuario al automatizar la búsqueda y solicitud. |
+**Precondición**  
+El usuario no está autenticado.  
 
----
+**Secuencia normal**
 
-### RF–03 — Validar K-Tokens y Generar Contrato Inteligente
+| Paso | Acción |
+|------|---------|
+| 1 | El usuario solicita registrarse o iniciar sesión. |
+| 2 | El sistema solicita correo y contraseña (o SSO/2FA si aplica). |
+| 3 | El sistema valida credenciales y políticas de seguridad. |
+| 4 | El sistema crea la sesión y carga el perfil del usuario. |
 
-| **Campo** | **Descripción** |
-|------------|----------------|
-| **Versión** | 1.0 (2025-10-13) |
-| **Autores** | Equipo SkillSwap 3.0 |
-| **Fuentes** | PR6 – Contrato inteligente |
-| **Objetivos Asociados** | OBJ-08: Formalizar el intercambio de clases |
-| **Requisitos Asociados** | RI-02, RI-03 |
-| **Descripción** | Valida saldo, congela K-Tokens y genera contrato inteligente. |
-| **Datos Específicos** | • ID contrato <br>• Monto <br>• Hash <br>• Fecha emisión <br>• Estado |
-| **Importancia** | Alta |
-| **Urgencia** | Media |
-| **Estado** | En desarrollo |
-| **Estabilidad** | Alta |
-| **Comentarios** | Garantiza transparencia y trazabilidad. |
+**Postcondición**  
+Usuario autenticado con sesión activa y registrada en el historial.  
+
+**Excepciones**
+
+| Paso | Acción |
+|------|---------|
+| 2 | Faltan datos obligatorios → el sistema solicita completarlos. |
+| 3 | Credenciales inválidas o cuenta desactivada → el sistema rechaza el acceso y registra intento. |
+| 3 | Error del proveedor SSO → el sistema informa indisponibilidad y sugiere reintentar. |
+
+**Rendimiento**
+
+| Paso | Cota de tiempo |
+|------|----------------|
+| 3 | ≤ 3 segundos |
+
+**Frecuencia esperada**  
+Varias veces al día.  
+
+**Comentarios**  
+Se recomienda MFA; registrar IP/UA para auditoría.  
 
 ---
 
-### RF–04 — Impartir Clase y Confirmar Calidad
+## RF–02 — Buscar habilidad y Solicitar clase
 
-| **Campo** | **Descripción** |
-|------------|----------------|
-| **Versión** | 1.0 (2025-10-13) |
-| **Autores** | Equipo SkillSwap 3.0 |
-| **Fuentes** | PR6 – Evaluación DAO |
-| **Objetivos Asociados** | OBJ-09: Controlar ejecución y validación de clase |
-| **Requisitos Asociados** | RI-05 |
-| **Descripción** | Permite impartir la clase, confirmar calidad y ejecutar votación DAO. |
-| **Datos Específicos** | • ID clase <br>• Fecha/hora <br>• Calificación <br>• Resultado votación |
-| **Importancia** | Alta |
-| **Urgencia** | Media |
-| **Estado** | En desarrollo |
-| **Estabilidad** | Alta |
-| **Comentarios** | Asegura la validez y calidad del aprendizaje recibido. |
+**Objetivos asociados**  
+• OBJ-07 Emparejamiento Aprendiz–Mentor  
 
----
+**Requisitos asociados**  
+• RI-01 Perfiles • RI-05 Historial  
 
-### RF–05 — Ejecutar Contrato, Liberar K-Tokens y Emitir NFT
+**Descripción**  
+El sistema permitirá buscar habilidades/mentores, proponer fecha y modalidad, y crear la solicitud de clase.  
 
-| **Campo** | **Descripción** |
-|------------|----------------|
-| **Versión** | 1.0 (2025-10-13) |
-| **Autores** | Equipo SkillSwap 3.0 |
-| **Fuentes** | PR6 – Blockchain |
-| **Objetivos Asociados** | OBJ-10: Automatizar pagos y certificaciones |
-| **Requisitos Asociados** | RI-02, RI-03, RI-04, RI-05 |
-| **Descripción** | Ejecuta contrato, libera K-Tokens y emite NFT de certificación. |
-| **Datos Específicos** | • ID contrato <br>• Hash ejecución <br>• Token liberado <br>• NFT emitido |
-| **Importancia** | Alta |
-| **Urgencia** | Alta |
-| **Estado** | En desarrollo |
-| **Estabilidad** | Alta |
-| **Comentarios** | Etapa final del proceso automatizado; asegura compensación y evidencia. |
+**Precondición**  
+Usuario autenticado (RF-01).  
 
-### RF–06 — Gestión de Perfil y Habilidades
-| **Campo** | **Descripción** |
-|---|---|
-| **Versión** | 1.0 (2025-10-28) |
-| **Autores** | Equipo SkillSwap 3.0 |
-| **Fuentes** | PR6 |
-| **Objetivos Asociados** | OBJ-01, OBJ-02 |
-| **Requisitos Asociados** | RI-01, RI-05 |
-| **Descripción** | Permite al usuario editar su información, biografía, habilidades y foto de perfil. |
-| **Datos Específicos** | • Bio • Tags • Idiomas • Zona horaria • Tarifa base |
-| **Importancia** | Alta |
-| **Urgencia** | Alta |
-| **Estado** | En desarrollo |
-| **Estabilidad** | Alta |
-| **Comentarios** | Sincroniza con reputación y disponibilidad. |
+**Secuencia normal**
+
+| Paso | Acción |
+|------|---------|
+| 1 | El Aprendiz ingresa criterios de búsqueda y filtros. |
+| 2 | El sistema lista mentores disponibles con su reputación y disponibilidad. |
+| 3 | El Aprendiz selecciona mentor y propone fecha/modalidad. |
+| 4 | El sistema registra la solicitud y notifica al mentor. |
+
+**Postcondición**  
+Solicitud creada y visible para ambas partes.  
+
+**Excepciones**
+
+| Paso | Acción |
+|------|---------|
+| 1 | Búsqueda vacía/sin resultados → el sistema sugiere filtros alternos. |
+| 4 | Notificación fallida → el sistema reintenta y registra incidente. |
+
+**Rendimiento**
+
+| Paso | Cota de tiempo |
+|------|----------------|
+| 2 | ≤ 2 segundos |
+
+**Frecuencia esperada**  
+Media-alta.  
+
+**Comentarios**  
+Trazabilidad completa de la solicitud.  
 
 ---
 
-### RF–07 — Calendario y Disponibilidad
-| **Campo** | **Descripción** |
-|---|---|
-| **Versión** | 1.0 (2025-10-28) |
-| **Autores** | Equipo SkillSwap 3.0 |
-| **Fuentes** | PR6 – Agenda |
-| **Objetivos Asociados** | OBJ-07, OBJ-09 |
-| **Requisitos Asociados** | RI-05 |
-| **Descripción** | Permite a los mentores definir horarios y a los aprendices reservar clases. |
-| **Datos Específicos** | • Slots • Zona horaria • Reglas de cancelación |
-| **Importancia** | Alta |
-| **Urgencia** | Media |
-| **Estado** | En desarrollo |
-| **Estabilidad** | Media |
-| **Comentarios** | Ajuste automático de husos horarios. |
+## RF–03 — Validar K-Tokens y Generar Orden de Servicio
+
+**Objetivos asociados**  
+• OBJ-08 Formalizar el intercambio de clases  
+
+**Requisitos asociados**  
+• RI-02 Saldos • RI-03 Órdenes de servicio  
+
+**Descripción**  
+El sistema validará el saldo del Aprendiz, reservará K-Tokens (congelamiento interno) y generará la Orden de Servicio con términos acordados.  
+
+**Precondición**  
+Existe una solicitud aceptada por el mentor.  
+
+**Secuencia normal**
+
+| Paso | Acción |
+|------|---------|
+| 1 | El sistema verifica saldo disponible del Aprendiz. |
+| 2 | El sistema reserva (congela) el monto acordado. |
+| 3 | El sistema genera la Orden de Servicio con folio y estado “activada”. |
+| 4 | El sistema notifica a Aprendiz y Mentor. |
+
+**Postcondición**  
+Orden de Servicio activada y monto reservado.  
+
+**Excepciones**
+
+| Paso | Acción |
+|------|---------|
+| 1 | Saldo insuficiente → el sistema rechaza y sugiere recarga. |
+| 2 | Error al reservar → el sistema revierte y registra incidente. |
+
+**Rendimiento**
+
+| Paso | Cota de tiempo |
+|------|----------------|
+| 3 | ≤ 5 segundos |
+
+**Frecuencia esperada**  
+Media.  
+
+**Comentarios**  
+Sustituye la noción de “contrato inteligente” por orden centralizada y auditable.  
 
 ---
 
-### RF–08 — Mensajería y Archivos
-| **Campo** | **Descripción** |
-|---|---|
-| **Versión** | 1.0 (2025-10-28) |
-| **Autores** | Equipo SkillSwap 3.0 |
-| **Fuentes** | PR6 – Comunicación |
-| **Objetivos Asociados** | OBJ-07, OBJ-09 |
-| **Requisitos Asociados** | RI-05 |
-| **Descripción** | Chat entre Aprendiz–Mentor con envío de archivos y marcas de leído. |
-| **Datos Específicos** | • ID chat • Mensajes • Adjuntos |
-| **Importancia** | Media |
-| **Urgencia** | Media |
-| **Estado** | En desarrollo |
-| **Estabilidad** | Media |
-| **Comentarios** | Moderación automática de contenido. |
+## RF–04 — Impartir clase y Confirmar calidad (con votación comunitaria opcional)
+
+**Objetivos asociados**  
+• OBJ-09 Controlar ejecución y validación de clase  
+
+**Requisitos asociados**  
+• RI-05 Historial • RI-03 Órdenes  
+
+**Descripción**  
+El Mentor imparte la clase; el Aprendiz confirma recepción/calidad y, si hay desacuerdo, se activa votación comunitaria o mediación.  
+
+**Precondición**  
+Orden de Servicio activada y clase agendada.  
+
+**Secuencia normal**
+
+| Paso | Acción |
+|------|---------|
+| 1 | El Mentor inicia y finaliza la clase en la plataforma. |
+| 2 | El sistema registra finalización y solicita confirmación de calidad al Aprendiz. |
+| 3 | El Aprendiz confirma satisfacción (o adjunta observaciones). |
+| 4 | Si hay disputa, se envía a mediación/votación comunitaria. |
+
+**Postcondición**  
+Resultado listo para liquidación (aprobada o con fallo de mediación).  
+
+**Excepciones**
+
+| Paso | Acción |
+|------|---------|
+| 1 | No-show de alguna parte → el sistema marca incidente según políticas. |
+| 4 | Falta de quórum/tiempo de mediación → el sistema aplica regla por defecto. |
+
+**Rendimiento**
+
+| Paso | Cota de tiempo |
+|------|----------------|
+| 2 | ≤ 3 segundos (registro) |
+
+**Frecuencia esperada**  
+Media.  
+
+**Comentarios**  
+Permite adjuntar evidencias (archivos/chat).  
 
 ---
 
-### RF–09 — Notificaciones Multicanal
-| **Campo** | **Descripción** |
-|---|---|
-| **Versión** | 1.0 (2025-10-28) |
-| **Autores** | Equipo SkillSwap 3.0 |
-| **Fuentes** | PR6 – Eventos |
-| **Objetivos Asociados** | OBJ-05, OBJ-12 |
-| **Requisitos Asociados** | RI-05 |
-| **Descripción** | Envía alertas por email, push o SMS sobre solicitudes, clases y contratos. |
-| **Datos Específicos** | • Tipo evento • Canal • Preferencias usuario |
-| **Importancia** | Alta |
-| **Urgencia** | Alta |
-| **Estado** | En desarrollo |
-| **Estabilidad** | Alta |
-| **Comentarios** | Retries y resumen diario opcional. |
+## RF–05 — Liquidar Orden y Emitir Certificado
+
+**Objetivos asociados**  
+• OBJ-10 Automatizar pagos y certificaciones  
+
+**Requisitos asociados**  
+• RI-02 Saldos • RI-03 Órdenes • RI-04 Certificados • RI-05 Historial  
+
+**Descripción**  
+El sistema liquidará la Orden de Servicio (liberación de K-Tokens al Mentor) y emitirá el certificado digital al Aprendiz.  
+
+**Precondición**  
+Resultado de calidad aprobado (RF-04).  
+
+**Secuencia normal**
+
+| Paso | Acción |
+|------|---------|
+| 1 | El sistema ejecuta la liquidación interna de la orden. |
+| 2 | El sistema libera K-Tokens al Mentor. |
+| 3 | El sistema emite el certificado y lo asocia al Aprendiz. |
+| 4 | El sistema actualiza reputaciones y notifica a las partes. |
+
+**Postcondición**  
+Pago liberado y certificado emitido.  
+
+**Excepciones**
+
+| Paso | Acción |
+|------|---------|
+| 1 | Error en liquidación → el sistema reintenta/compensa y mantiene reserva. |
+| 3 | Error al emitir certificado → el sistema reintenta y registra incidente. |
+
+**Rendimiento**
+
+| Paso | Cota de tiempo |
+|------|----------------|
+| 1–3 | ≤ 60 segundos (con reintentos) |
+
+**Frecuencia esperada**  
+Media.  
+
+**Comentarios**  
+Se registran referencias de liquidación y folio del certificado.  
 
 ---
 
-### RF–10 — Cancelaciones y Reprogramaciones
-| **Campo** | **Descripción** |
-|---|---|
-| **Versión** | 1.0 (2025-10-28) |
-| **Autores** | Equipo SkillSwap 3.0 |
-| **Fuentes** | PR6 – Políticas |
-| **Objetivos Asociados** | OBJ-08, OBJ-09 |
-| **Requisitos Asociados** | RI-03, RI-05 |
-| **Descripción** | Permite cancelar o reprogramar clases según políticas de reembolso y penalización. |
-| **Datos Específicos** | • Ventana mínima • Penalización • Reintegro |
-| **Importancia** | Alta |
-| **Urgencia** | Media |
-| **Estado** | En desarrollo |
-| **Estabilidad** | Media |
-| **Comentarios** | Ajuste automático de tokens congelados. |
+# Requisitos No Funcionales (RNF)
 
 ---
 
-### RF–11 — Gestión de Disputas y Mediación
-| **Campo** | **Descripción** |
-|---|---|
-| **Versión** | 1.0 (2025-10-28) |
-| **Autores** | Equipo SkillSwap 3.0 |
-| **Fuentes** | PR6 – DAO |
-| **Objetivos Asociados** | OBJ-09, OBJ-14 |
-| **Requisitos Asociados** | RI-02, RI-03, RI-05 |
-| **Descripción** | Apertura de disputa, evidencias y dictamen DAO sobre contratos y tokens. |
-| **Datos Específicos** | • ID disputa • Evidencias • Resultado |
-| **Importancia** | Alta |
-| **Urgencia** | Media |
-| **Estado** | Diseño |
-| **Estabilidad** | Media |
-| **Comentarios** | Incluye SLA de resolución. |
+## RNF–01 — Rendimiento
+
+**Objetivos asociados**  
+• OBJ-11 Optimizar tiempos de respuesta  
+
+**Requisitos asociados**  
+• Aplica transversalmente a RF-01…RF-20  
+
+**Descripción**  
+El sistema responderá eficientemente bajo concurrencia alta.  
+
+**Precondición**  
+N/A  
+
+**Secuencia normal**
+
+| Paso | Acción |
+|------|---------|
+| 1 | El usuario realiza operaciones típicas (login, búsqueda, generar orden). |
+| 2 | El sistema procesa con colas/cache y devuelve respuesta dentro de SLA. |
+
+**Postcondición**  
+Respuestas dentro de SLA definidos.  
+
+**Excepciones**
+
+| Paso | Acción |
+|------|---------|
+| 2 | Picos excepcionales → el sistema degrada elegantemente y prioriza operaciones críticas. |
+
+**Rendimiento**
+
+| Paso | Cota de tiempo |
+|------|----------------|
+| 1 | Login y búsqueda ≤ 3 s |
+| 2 | Generación de orden ≤ 5 s |
+
+**Frecuencia esperada**  
+Alta.  
+
+**Comentarios**  
+Medir P95/P99 en dashboards.  
 
 ---
 
-### RF–12 — Verificación de Identidad (KYC)
-| **Campo** | **Descripción** |
-|---|---|
-| **Versión** | 1.0 (2025-10-28) |
-| **Autores** | Seguridad |
-| **Fuentes** | PR6 |
-| **Objetivos Asociados** | OBJ-06, OBJ-13 |
-| **Requisitos Asociados** | RI-01, RI-05 |
-| **Descripción** | Permite validar identidad y reducir fraude. |
-| **Datos Específicos** | • Documento • Selfie • Estado verificación |
-| **Importancia** | Media |
-| **Urgencia** | Media |
-| **Estado** | Diseño |
-| **Estabilidad** | Media |
-| **Comentarios** | Mejora confianza entre usuarios. |
+## RNF–02 — Disponibilidad
+
+**Objetivos asociados**  
+• OBJ-12 Mantener disponibilidad 24/7  
+
+**Requisitos asociados**  
+• Observabilidad y DRP  
+
+**Descripción**  
+La plataforma debe estar accesible de forma continua con ventanas de mantenimiento planificadas.  
+
+**Precondición**  
+N/A  
+
+**Secuencia normal**
+
+| Paso | Acción |
+|------|---------|
+| 1 | Los usuarios consumen el servicio en cualquier horario. |
+| 2 | Monitoreo y failover mantienen la disponibilidad. |
+
+**Postcondición**  
+Uptime dentro del objetivo.  
+
+**Excepciones**
+
+| Paso | Acción |
+|------|---------|
+| 2 | Falla regional → se activa conmutación automática. |
+
+**Rendimiento**
+
+| Paso | Cota de tiempo |
+|------|----------------|
+| 2 | Uptime mensual ≥ 99.5 % |
+
+**Frecuencia esperada**  
+Continuo.  
+
+**Comentarios**  
+Multi-zona/auto-healing.  
 
 ---
 
-### RF–13 — Recuperación de Cuenta y Sesiones
-| **Campo** | **Descripción** |
-|---|---|
-| **Versión** | 1.0 (2025-10-28) |
-| **Autores** | Autenticación |
-| **Fuentes** | — |
-| **Objetivos Asociados** | OBJ-06 |
-| **Requisitos Asociados** | RI-01, RI-05 |
-| **Descripción** | Restablecer contraseña, cerrar sesiones remotas y revocar accesos. |
-| **Datos Específicos** | • Token de recuperación • Últimos inicios de sesión |
-| **Importancia** | Alta |
-| **Urgencia** | Alta |
-| **Estado** | En desarrollo |
-| **Estabilidad** | Alta |
-| **Comentarios** | MFA recomendado. |
+## RNF–03 — Seguridad y Privacidad
+
+**Objetivos asociados**  
+• OBJ-13 Proteger datos y transacciones  
+
+**Requisitos asociados**  
+• RI-01, RI-05; gestión de sesiones/MFA  
+
+**Descripción**  
+Confidencialidad, integridad y disponibilidad de datos mediante controles técnicos y organizativos.  
+
+**Precondición**  
+N/A  
+
+**Secuencia normal**
+
+| Paso | Acción |
+|------|---------|
+| 1 | El usuario interactúa por canales cifrados (TLS). |
+| 2 | El sistema aplica RBAC, cifrado en reposo y control de sesiones. |
+
+**Postcondición**  
+Datos protegidos y accesos auditables.  
+
+**Excepciones**
+
+| Paso | Acción |
+|------|---------|
+| 2 | Detección de anomalías → bloqueo/rate-limit y alerta. |
+
+**Rendimiento**
+
+| Paso | Cota de tiempo |
+|------|----------------|
+| 2 | Revocación de sesión ≤ 5 s |
+
+**Frecuencia esperada**  
+Continuo.  
+
+**Comentarios**  
+Cumplimiento normativo (p. ej., RGPD/CCPA).  
 
 ---
 
-### RF–14 — Sistema de Reputación y Badges
-| **Campo** | **Descripción** |
-|---|---|
-| **Versión** | 1.0 (2025-10-28) |
-| **Autores** | Reputación |
-| **Fuentes** | PR6 |
-| **Objetivos Asociados** | OBJ-03, OBJ-04 |
-| **Requisitos Asociados** | RI-01, RI-04, RI-05 |
-| **Descripción** | Evalúa desempeño de usuarios y otorga insignias automáticas. |
-| **Datos Específicos** | • Puntuación • Criterios • Historial |
-| **Importancia** | Alta |
-| **Urgencia** | Media |
-| **Estado** | En desarrollo |
-| **Estabilidad** | Alta |
-| **Comentarios** | Algoritmos anti-manipulación. |
+## RNF–04 — Auditabilidad y Trazabilidad
+
+**Objetivos asociados**  
+• OBJ-14 Mantener registro verificable de acciones  
+
+**Requisitos asociados**  
+• RI-05 Historial operativo  
+
+**Descripción**  
+Toda acción relevante deberá ser registrable, consultable y sellada en tiempo.  
+
+**Precondición**  
+N/A  
+
+**Secuencia normal**
+
+| Paso | Acción |
+|------|---------|
+| 1 | Las operaciones generan eventos de log firmados y correlacionados. |
+| 2 | Un auditor consulta el historial y reconstruye la secuencia. |
+
+**Postcondición**  
+Trazabilidad completa de punta a punta.  
+
+**Excepciones**
+
+| Paso | Acción |
+|------|---------|
+| 1 | Falla temporal de logging → cola de respaldo y reenvío garantizado. |
+
+**Rendimiento**
+
+| Paso | Cota de tiempo |
+|------|----------------|
+| 2 | Consulta típica ≤ 2 s |
+
+**Frecuencia esperada**  
+Media.  
+
+**Comentarios**  
+Retención mínima 90 días.  
 
 ---
 
-### RF–15 — Panel Administrativo y Moderación
-| **Campo** | **Descripción** |
-|---|---|
-| **Versión** | 1.0 (2025-10-28) |
-| **Autores** | Operación |
-| **Fuentes** | PR6 |
-| **Objetivos Asociados** | OBJ-14 |
-| **Requisitos Asociados** | RI-05 |
-| **Descripción** | Gestión de reportes, revisión de cuentas y métricas globales. |
-| **Datos Específicos** | • Roles • Auditoría • Acciones |
-| **Importancia** | Alta |
-| **Urgencia** | Alta |
-| **Estado** | Diseño |
-| **Estabilidad** | Media |
-| **Comentarios** | Accesos limitados por rol. |
+## RNF–05 — Usabilidad y Accesibilidad
 
----
+**Objetivos asociados**  
+• OBJ-15 Asegurar accesibilidad a todo tipo de usuario  
 
-### RF–16 — Reportes y Analítica
-| **Campo** | **Descripción** |
-|---|---|
-| **Versión** | 1.0 (2025-10-28) |
-| **Autores** | Datos |
-| **Fuentes** | PR6 – Métricas |
-| **Objetivos Asociados** | OBJ-11, OBJ-14 |
-| **Requisitos Asociados** | RI-05 |
-| **Descripción** | KPIs de uso, conversión, satisfacción y cancelaciones. |
-| **Datos Específicos** | • Métricas • Periodos • Segmentos |
-| **Importancia** | Media |
-| **Urgencia** | Media |
-| **Estado** | Diseño |
-| **Estabilidad** | Alta |
-| **Comentarios** | Exportación CSV/JSON. |
+**Requisitos asociados**  
+• Pautas WCAG 2.1 AA  
 
----
+**Descripción**  
+Interfaz intuitiva, responsive y compatible con lectores de pantalla.  
 
-### RF–17 — Catálogo de Clases/Paquetes
-| **Campo** | **Descripción** |
-|---|---|
-| **Versión** | 1.0 (2025-10-28) |
-| **Autores** | Ofertas |
-| **Fuentes** | PR6 |
-| **Objetivos Asociados** | OBJ-02 |
-| **Requisitos Asociados** | RI-05 |
-| **Descripción** | Publicación de clases y paquetes con precio y duración. |
-| **Datos Específicos** | • ID clase • Precio • Duración |
-| **Importancia** | Media |
-| **Urgencia** | Media |
-| **Estado** | En desarrollo |
-| **Estabilidad** | Media |
-| **Comentarios** | Filtros y SEO interno. |
+**Precondición**  
+N/A  
 
----
+**Secuencia normal**
 
-### RF–18 — Membresías y Beneficios
-| **Campo** | **Descripción** |
-|---|---|
-| **Versión** | 1.0 (2025-10-28) |
-| **Autores** | Monetización |
-| **Fuentes** | PR6 |
-| **Objetivos Asociados** | OBJ-10 |
-| **Requisitos Asociados** | RI-02, RI-05 |
-| **Descripción** | Planes de membresía con beneficios exclusivos. |
-| **Datos Específicos** | • Plan • Vigencia • Beneficios |
-| **Importancia** | Media |
-| **Urgencia** | Baja |
-| **Estado** | Diseño |
-| **Estabilidad** | Media |
-| **Comentarios** | Compatible con K-Tokens. |
+| Paso | Acción |
+|------|---------|
+| 1 | El usuario navega desde móvil o escritorio. |
+| 2 | La UI adapta diseño y controles de accesibilidad. |
 
----
+**Postcondición**  
+Tareas completadas sin barreras.  
 
-### RF–19 — On/Off-Ramp de K-Tokens (Fiat ⇄ K-Tokens)
-| **Campo** | **Descripción** |
-|---|---|
-| **Versión** | 1.0 (2025-10-28) |
-| **Autores** | Pagos |
-| **Fuentes** | PR6 |
-| **Objetivos Asociados** | OBJ-10 |
-| **Requisitos Asociados** | RI-02 |
-| **Descripción** | Conversión entre moneda fiat y K-Tokens mediante proveedores externos. |
-| **Datos Específicos** | • Proveedor • Tasa • Fee • KYC |
-| **Importancia** | Alta |
-| **Urgencia** | Media |
-| **Estado** | Diseño |
-| **Estabilidad** | Media |
-| **Comentarios** | Registro de tasas y auditoría. |
+**Excepciones**
 
----
+| Paso | Acción |
+|------|---------|
+| 2 | Dispositivo/versión no compatible → el sistema ofrece ruta de fallback. |
 
-### RF–20 — Portabilidad de Datos del Usuario
-| **Campo** | **Descripción** |
-|---|---|
-| **Versión** | 1.0 (2025-10-28) |
-| **Autores** | Plataforma |
-| **Fuentes** | PR6 – Cumplimiento |
-| **Objetivos Asociados** | OBJ-13, OBJ-14 |
-| **Requisitos Asociados** | RI-01, RI-05 |
-| **Descripción** | Permite descargar datos personales y certificados en formatos estándar. |
-| **Datos Específicos** | • JSON • CSV • PDF certificados |
-| **Importancia** | Media |
-| **Urgencia** | Media |
-| **Estado** | Diseño |
-| **Estabilidad** | Alta |
-| **Comentarios** | Cumple con políticas de retención. |
+**Rendimiento**
 
+| Paso | Cota de tiempo |
+|------|----------------|
+| 1 | LCP ≤ 2.5 s, TTI ≤ 3 s (3G rápido) |
 
+**Frecuencia esperada**  
+Alta.  
 
+**Comentarios**  
+Pruebas con usuarios y lector de pantalla.  
 
-
-
-
-
-
-
-
-
-
----
 
 ### 5.2.1 Diagrama de Casos de Uso (Explicación)
 
