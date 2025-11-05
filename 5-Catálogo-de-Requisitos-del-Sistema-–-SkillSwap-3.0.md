@@ -562,7 +562,7 @@
 
 ---
 
-## 5.2 Requisitos no Funcionales (RNF)
+## 5.3 Requisitos no Funcionales (RNF)
 
 ### RNF–01 — Rendimiento
 
