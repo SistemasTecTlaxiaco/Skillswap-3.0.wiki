@@ -199,7 +199,369 @@
 | **Estado** | En desarrollo |
 | **Estabilidad** | Alta |
 | **Comentarios** | Se registran referencias de liquidación y folio del certificado para auditoría. |
+
 ---
+
+### RF–06 — Gestión de Perfil y Habilidades
+
+| **Campo** | **Descripción** |
+|---|---|
+| **Versión** | 1.0 (2025-10-28) |
+| **Autores** | Equipo SkillSwap 3.0 |
+| **Fuentes** | PR6 – Perfil |
+| **Objetivos asociados** | • OBJ–01 Gestionar perfiles de usuario <br>• OBJ–02 Actualizar información personal |
+| **Requisitos asociados** | • RI–01 Perfiles <br>• RI–05 Historial |
+| **Descripción** | Permite editar la información personal, biografía, habilidades, foto, idiomas, zona horaria y tarifa base. |
+| **Precondición** | El usuario debe estar autenticado. |
+| **Secuencia normal** | 1. El usuario accede a la sección "Perfil". <br>2. El sistema muestra la información actual. <br>3. El usuario realiza cambios. <br>4. El sistema valida y guarda la información. |
+| **Postcondición** | Los cambios quedan actualizados y almacenados correctamente. |
+| **Excepciones** | 1. Campos obligatorios vacíos → el sistema solicita corrección. <br>2. Error de conexión → se reintenta guardar. |
+| **Rendimiento** | Guardado ≤ 3 s. |
+| **Frecuencia esperada** | Baja–Media |
+| **Importancia** | Alta |
+| **Urgencia** | Alta |
+| **Estado** | En desarrollo |
+| **Estabilidad** | Alta |
+| **Comentarios** | Sincroniza reputación, idiomas y disponibilidad. |
+
+---
+
+### RF–07 — Calendario y Disponibilidad
+
+| **Campo** | **Descripción** |
+|---|---|
+| **Versión** | 1.0 (2025-10-28) |
+| **Autores** | Equipo SkillSwap 3.0 |
+| **Fuentes** | PR6 – Agenda |
+| **Objetivos asociados** | • OBJ–07 Coordinar reservas <br>• OBJ–09 Controlar programación |
+| **Requisitos asociados** | • RI–05 Historial |
+| **Descripción** | Permite a los mentores definir horarios disponibles y a los aprendices reservar clases con conversión de zonas horarias. |
+| **Precondición** | Usuario con rol válido autenticado. |
+| **Secuencia normal** | 1. El mentor configura su disponibilidad. <br>2. El aprendiz consulta franjas disponibles. <br>3. El sistema convierte las zonas horarias. <br>4. El aprendiz confirma la reserva. |
+| **Postcondición** | La clase queda registrada en el calendario. |
+| **Excepciones** | 1. Sin horarios configurados → sugerencias automáticas. <br>2. Error de zona → usar UTC por defecto. |
+| **Rendimiento** | Paso 3 ≤ 2 s |
+| **Frecuencia esperada** | Media |
+| **Importancia** | Alta |
+| **Urgencia** | Media |
+| **Estado** | En desarrollo |
+| **Estabilidad** | Media |
+| **Comentarios** | Sincroniza con historial y notificaciones. |
+
+---
+
+### RF–08 — Mensajería y Archivos
+
+| **Campo** | **Descripción** |
+|---|---|
+| **Versión** | 1.0 (2025-10-28) |
+| **Autores** | Equipo SkillSwap 3.0 |
+| **Fuentes** | PR6 – Comunicación |
+| **Objetivos asociados** | • OBJ–07 Comunicación directa <br>• OBJ–09 Interacción mentor–aprendiz |
+| **Requisitos asociados** | • RI–05 Historial |
+| **Descripción** | Chat entre Aprendiz y Mentor en tiempo real con envío de archivos y control de lectura. |
+| **Precondición** | Ambos usuarios autenticados con clase activa. |
+| **Secuencia normal** | 1. El usuario abre el chat. <br>2. El sistema carga historial. <br>3. El usuario envía mensaje o archivo. <br>4. El sistema entrega y marca como leído. |
+| **Postcondición** | Mensajes almacenados en el historial. |
+| **Excepciones** | 1. Archivo no permitido → rechazo. <br>2. Desconexión → reintento automático. |
+| **Rendimiento** | Entrega ≤ 1 s |
+| **Frecuencia esperada** | Alta |
+| **Importancia** | Media |
+| **Urgencia** | Media |
+| **Estado** | En desarrollo |
+| **Estabilidad** | Media |
+| **Comentarios** | Moderación automática y registro de eventos. |
+
+---
+
+### RF–09 — Notificaciones Multicanal
+
+| **Campo** | **Descripción** |
+|---|---|
+| **Versión** | 1.0 (2025-10-28) |
+| **Autores** | Equipo SkillSwap 3.0 |
+| **Fuentes** | PR6 – Eventos |
+| **Objetivos asociados** | • OBJ–05 Alertar eventos <br>• OBJ–12 Comunicación oportuna |
+| **Requisitos asociados** | • RI–05 Historial |
+| **Descripción** | Envía alertas por email, push o SMS sobre solicitudes, clases y órdenes. |
+| **Precondición** | Usuario con canales configurados. |
+| **Secuencia normal** | 1. Ocurre un evento. <br>2. Se genera mensaje. <br>3. Se selecciona canal preferido. <br>4. Se envía y registra. |
+| **Postcondición** | Notificación entregada y registrada. |
+| **Excepciones** | 1. Error de envío → reintento automático o canal alternativo. |
+| **Rendimiento** | Envío ≤ 2 s |
+| **Frecuencia esperada** | Alta |
+| **Importancia** | Alta |
+| **Urgencia** | Alta |
+| **Estado** | En desarrollo |
+| **Estabilidad** | Alta |
+| **Comentarios** | Permite resumen diario de notificaciones. |
+
+---
+
+### RF–10 — Cancelaciones y Reprogramaciones
+
+| **Campo** | **Descripción** |
+|---|---|
+| **Versión** | 1.0 (2025-10-28) |
+| **Autores** | Equipo SkillSwap 3.0 |
+| **Fuentes** | PR6 – Políticas |
+| **Objetivos asociados** | • OBJ–08 Políticas de uso <br>• OBJ–09 Controlar tiempos |
+| **Requisitos asociados** | • RI–03 Órdenes <br>• RI–05 Historial |
+| **Descripción** | Permite cancelar o reprogramar clases según políticas de reembolso y penalización. |
+| **Precondición** | Clase agendada. |
+| **Secuencia normal** | 1. Solicitud de cancelación o cambio. <br>2. Validación de políticas. <br>3. Actualización de estado. <br>4. Notificación al mentor o aprendiz. |
+| **Postcondición** | Clase cancelada o reagendada correctamente. |
+| **Excepciones** | 1. Fuera de plazo → penalización. <br>2. Error de actualización → rollback. |
+| **Rendimiento** | Paso 3 ≤ 3 s |
+| **Frecuencia esperada** | Media |
+| **Importancia** | Alta |
+| **Urgencia** | Media |
+| **Estado** | En desarrollo |
+| **Estabilidad** | Media |
+| **Comentarios** | Ajuste automático de tokens reservados. |
+
+---
+
+### RF–11 — Gestión de Disputas y Mediación
+
+| **Campo** | **Descripción** |
+|---|---|
+| **Versión** | 1.0 (2025-10-28) |
+| **Autores** | Equipo SkillSwap 3.0 |
+| **Fuentes** | PR6 – DAO/Moderación |
+| **Objetivos asociados** | • OBJ–09 Resolver disputas <br>• OBJ–14 Moderación comunitaria |
+| **Requisitos asociados** | • RI–02 Saldos <br>• RI–03 Órdenes <br>• RI–05 Historial |
+| **Descripción** | Apertura de disputas con evidencias y resolución mediante mediación o votación. |
+| **Precondición** | Orden con resultado no conforme. |
+| **Secuencia normal** | 1. Presentar disputa. <br>2. Subir evidencias. <br>3. Evaluación y dictamen. <br>4. Actualización de saldos. |
+| **Postcondición** | Disputa cerrada con resolución. |
+| **Excepciones** | 1. Evidencia inválida → solicitud de reenvío. <br>2. Falta de quórum → decisión automática. |
+| **Rendimiento** | Resolución ≤ 10 s |
+| **Frecuencia esperada** | Baja |
+| **Importancia** | Alta |
+| **Urgencia** | Media |
+| **Estado** | Diseño |
+| **Estabilidad** | Media |
+| **Comentarios** | SLA de resolución y registro completo. |
+
+---
+
+### RF–12 — Verificación de Identidad (KYC)
+
+| **Campo** | **Descripción** |
+|---|---|
+| **Versión** | 1.0 (2025-10-28) |
+| **Autores** | Seguridad |
+| **Fuentes** | PR6 – KYC |
+| **Objetivos asociados** | • OBJ–06 Seguridad de acceso <br>• OBJ–13 Prevención de fraude |
+| **Requisitos asociados** | • RI–01 Perfiles <br>• RI–05 Historial |
+| **Descripción** | Permite validar la identidad del usuario mediante documentos oficiales, selfie y verificación automática o manual. |
+| **Precondición** | Cuenta registrada y correo verificado. |
+| **Secuencia normal** | 1. El usuario carga sus documentos y selfie. <br>2. El sistema valida formato y coincidencia facial. <br>3. El sistema aprueba o rechaza la verificación. <br>4. Actualiza el estado de la cuenta. |
+| **Postcondición** | La cuenta queda marcada como verificada o rechazada. |
+| **Excepciones** | 1. Documento ilegible → solicitar reenvío. <br>2. Falla del motor automático → revisión manual. |
+| **Rendimiento** | Validación ≤ 60 s |
+| **Frecuencia esperada** | Una vez por usuario |
+| **Importancia** | Media |
+| **Urgencia** | Media |
+| **Estado** | Diseño |
+| **Estabilidad** | Media |
+| **Comentarios** | Mejora la confianza entre usuarios y reduce el fraude. |
+
+---
+
+### RF–13 — Recuperación de Cuenta y Sesiones
+
+| **Campo** | **Descripción** |
+|---|---|
+| **Versión** | 1.0 (2025-10-28) |
+| **Autores** | Autenticación |
+| **Fuentes** | PR6 – Seguridad de cuenta |
+| **Objetivos asociados** | • OBJ–06 Controlar accesos |
+| **Requisitos asociados** | • RI–01 Perfiles <br>• RI–05 Historial |
+| **Descripción** | Permite restablecer contraseñas, cerrar sesiones remotas y revocar accesos no autorizados. |
+| **Precondición** | Usuario con correo verificado. |
+| **Secuencia normal** | 1. El usuario solicita recuperación. <br>2. El sistema envía enlace o token temporal. <br>3. El usuario establece una nueva contraseña. <br>4. Se invalidan sesiones previas. |
+| **Postcondición** | El usuario recupera el acceso de forma segura. |
+| **Excepciones** | 1. Correo no verificado → se solicita validación. <br>2. Token expirado → generar nuevo. |
+| **Rendimiento** | Respuesta ≤ 5 s |
+| **Frecuencia esperada** | Ocasional |
+| **Importancia** | Alta |
+| **Urgencia** | Alta |
+| **Estado** | En desarrollo |
+| **Estabilidad** | Alta |
+| **Comentarios** | MFA recomendado y registro de IPs. |
+
+---
+
+### RF–14 — Sistema de Reputación y Badges
+
+| **Campo** | **Descripción** |
+|---|---|
+| **Versión** | 1.0 (2025-10-28) |
+| **Autores** | Reputación |
+| **Fuentes** | PR6 – Reputación |
+| **Objetivos asociados** | • OBJ–03 Evaluar desempeño <br>• OBJ–04 Reconocimiento digital |
+| **Requisitos asociados** | • RI–01 Perfiles <br>• RI–04 Certificados <br>• RI–05 Historial |
+| **Descripción** | Calcula la reputación de los usuarios y otorga insignias automáticamente según desempeño y evaluación DAO. |
+| **Precondición** | Haber completado al menos una clase calificada. |
+| **Secuencia normal** | 1. El sistema recopila calificaciones. <br>2. Calcula promedio y métricas. <br>3. Asigna badges o niveles. <br>4. Actualiza el perfil. |
+| **Postcondición** | Reputación actualizada y visible en el perfil. |
+| **Excepciones** | 1. Datos incompletos → cálculo aplazado. <br>2. Error de sincronización → recálculo automático. |
+| **Rendimiento** | Cálculo ≤ 10 s |
+| **Frecuencia esperada** | Media |
+| **Importancia** | Alta |
+| **Urgencia** | Media |
+| **Estado** | En desarrollo |
+| **Estabilidad** | Alta |
+| **Comentarios** | Aplica mecanismos anti-manipulación. |
+
+---
+
+### RF–15 — Panel Administrativo y Moderación
+
+| **Campo** | **Descripción** |
+|---|---|
+| **Versión** | 1.0 (2025-10-28) |
+| **Autores** | Operación |
+| **Fuentes** | PR6 – Administración |
+| **Objetivos asociados** | • OBJ–14 Supervisar calidad y seguridad |
+| **Requisitos asociados** | • RI–05 Historial |
+| **Descripción** | Permite a administradores y moderadores gestionar reportes, revisar cuentas y aplicar sanciones. |
+| **Precondición** | Usuario con rol administrativo. |
+| **Secuencia normal** | 1. El moderador accede al panel. <br>2. Consulta reportes y métricas. <br>3. Aplica acciones (bloqueo, advertencia, restauración). <br>4. Registra la acción. |
+| **Postcondición** | La acción administrativa queda registrada. |
+| **Excepciones** | 1. Permiso insuficiente → denegado. <br>2. Error al aplicar → rollback y registro. |
+| **Rendimiento** | Acciones ≤ 2 s |
+| **Frecuencia esperada** | Media |
+| **Importancia** | Alta |
+| **Urgencia** | Alta |
+| **Estado** | Diseño |
+| **Estabilidad** | Media |
+| **Comentarios** | Accesos controlados por roles. |
+
+---
+
+### RF–16 — Reportes y Analítica
+
+| **Campo** | **Descripción** |
+|---|---|
+| **Versión** | 1.0 (2025-10-28) |
+| **Autores** | Datos |
+| **Fuentes** | PR6 – Métricas |
+| **Objetivos asociados** | • OBJ–11 Analizar rendimiento <br>• OBJ–14 Generar indicadores |
+| **Requisitos asociados** | • RI–05 Historial |
+| **Descripción** | Permite generar reportes y KPIs de uso, satisfacción y cancelaciones exportables a CSV/JSON. |
+| **Precondición** | Usuario con permisos de análisis. |
+| **Secuencia normal** | 1. Seleccionar filtros o periodos. <br>2. Generar KPIs. <br>3. Mostrar resultados. <br>4. Exportar. |
+| **Postcondición** | Reporte generado y descargado. |
+| **Excepciones** | 1. Sin datos → mensaje informativo. <br>2. Error de exportación → reintento. |
+| **Rendimiento** | Generación ≤ 5 s |
+| **Frecuencia esperada** | Media |
+| **Importancia** | Media |
+| **Urgencia** | Media |
+| **Estado** | En desarrollo |
+| **Estabilidad** | Alta |
+| **Comentarios** | Reportes automáticos o manuales. |
+
+---
+
+### RF–17 — Catálogo de Clases/Paquetes
+
+| **Campo** | **Descripción** |
+|---|---|
+| **Versión** | 1.0 (2025-10-28) |
+| **Autores** | Ofertas |
+| **Fuentes** | PR6 – Catálogo |
+| **Objetivos asociados** | • OBJ–02 Ofrecer clases y paquetes |
+| **Requisitos asociados** | • RI–05 Historial |
+| **Descripción** | Publicación y edición de clases o paquetes con duración, modalidad y precio. |
+| **Precondición** | Usuario autenticado con rol mentor o admin. |
+| **Secuencia normal** | 1. Acceder al catálogo. <br>2. Crear o editar clase. <br>3. Validar datos. <br>4. Publicar. |
+| **Postcondición** | Clase publicada y visible. |
+| **Excepciones** | 1. Campos faltantes → aviso. <br>2. Error de guardado → reintento. |
+| **Rendimiento** | Guardado ≤ 3 s |
+| **Frecuencia esperada** | Media |
+| **Importancia** | Media |
+| **Urgencia** | Media |
+| **Estado** | En desarrollo |
+| **Estabilidad** | Media |
+| **Comentarios** | Permite filtros por categoría. |
+
+---
+
+### RF–18 — Membresías y Beneficios
+
+| **Campo** | **Descripción** |
+|---|---|
+| **Versión** | 1.0 (2025-10-28) |
+| **Autores** | Monetización |
+| **Fuentes** | PR6 – Membresías |
+| **Objetivos asociados** | • OBJ–10 Incentivar participación |
+| **Requisitos asociados** | • RI–02 Saldos <br>• RI–05 Historial |
+| **Descripción** | Permite adquirir membresías con beneficios como descuentos o prioridad de clase. |
+| **Precondición** | Usuario autenticado. |
+| **Secuencia normal** | 1. Consultar planes. <br>2. Elegir membresía. <br>3. Pagar con tokens. <br>4. Activar beneficios. |
+| **Postcondición** | Membresía activa y aplicada. |
+| **Excepciones** | 1. Pago fallido → reintentar. <br>2. Error de activación → reversión. |
+| **Rendimiento** | Activación ≤ 4 s |
+| **Frecuencia esperada** | Baja |
+| **Importancia** | Media |
+| **Urgencia** | Baja |
+| **Estado** | Diseño |
+| **Estabilidad** | Media |
+| **Comentarios** | Beneficios visibles en el perfil. |
+
+---
+
+### RF–19 — On/Off-Ramp de K-Tokens (Fiat ⇄ K-Tokens)
+
+| **Campo** | **Descripción** |
+|---|---|
+| **Versión** | 1.0 (2025-10-28) |
+| **Autores** | Pagos |
+| **Fuentes** | PR6 – Pasarelas |
+| **Objetivos asociados** | • OBJ–10 Gestionar intercambios financieros |
+| **Requisitos asociados** | • RI–02 Saldos |
+| **Descripción** | Permite convertir moneda tradicional a K-Tokens y viceversa mediante proveedores externos. |
+| **Precondición** | Usuario verificado (KYC). |
+| **Secuencia normal** | 1. Seleccionar operación (compra/venta). <br>2. Calcular tasa y comisión. <br>3. Ejecutar con proveedor. <br>4. Actualizar saldo. |
+| **Postcondición** | Conversión reflejada en cuenta. |
+| **Excepciones** | 1. Tasa no disponible → cancelar. <br>2. Error de proveedor → revertir. |
+| **Rendimiento** | Procesamiento ≤ 15 s |
+| **Frecuencia esperada** | Media |
+| **Importancia** | Alta |
+| **Urgencia** | Media |
+| **Estado** | Diseño |
+| **Estabilidad** | Media |
+| **Comentarios** | Registro de tasas y auditoría. |
+
+---
+
+### RF–20 — Portabilidad de Datos del Usuario
+
+| **Campo** | **Descripción** |
+|---|---|
+| **Versión** | 1.0 (2025-10-28) |
+| **Autores** | Plataforma |
+| **Fuentes** | PR6 – Cumplimiento |
+| **Objetivos asociados** | • OBJ–13 Protección de datos <br>• OBJ–14 Transparencia |
+| **Requisitos asociados** | • RI–01 Perfiles <br>• RI–04 Certificados <br>• RI–05 Historial |
+| **Descripción** | Permite descargar todos los datos personales, historial y certificados en formatos JSON, CSV o PDF. |
+| **Precondición** | Usuario autenticado. |
+| **Secuencia normal** | 1. Abrir la opción "Mis datos". <br>2. Seleccionar tipo de información. <br>3. Generar exportación. <br>4. Descargar archivo. |
+| **Postcondición** | Datos exportados correctamente. |
+| **Excepciones** | 1. Error de generación → reintento. <br>2. Archivo corrupto → regenerar. |
+| **Rendimiento** | Generación ≤ 8 s |
+| **Frecuencia esperada** | Ocasional |
+| **Importancia** | Media |
+| **Urgencia** | Media |
+| **Estado** | Diseño |
+| **Estabilidad** | Alta |
+| **Comentarios** | Cumple con políticas de privacidad y retención de datos. |
+
+---
+
 ## 5.2 Requisitos no Funcionales (RNF)
 
 ### RNF–01 — Rendimiento
