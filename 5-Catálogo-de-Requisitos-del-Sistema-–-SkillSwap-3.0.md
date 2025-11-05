@@ -202,7 +202,7 @@
 
 ---
 
-### RF–06 — Gestión de Perfil y Habilidades
+### RF–06 — Gestionar Perfil y Habilidades
 
 | **Campo** | **Descripción** |
 |---|---|
@@ -226,7 +226,7 @@
 
 ---
 
-### RF–07 — Calendario y Disponibilidad
+### RF–07 — Calendarizar  Disponibilidad
 
 | **Campo** | **Descripción** |
 |---|---|
@@ -250,7 +250,7 @@
 
 ---
 
-### RF–08 — Mensajería y Archivos
+### RF–08 — Archivivar
 
 | **Campo** | **Descripción** |
 |---|---|
@@ -274,7 +274,7 @@
 
 ---
 
-### RF–09 — Notificaciones Multicanal
+### RF–09 — Notificar Multicanal
 
 | **Campo** | **Descripción** |
 |---|---|
@@ -298,7 +298,7 @@
 
 ---
 
-### RF–10 — Cancelaciones y Reprogramaciones
+### RF–10 — Cancelar y Reprogramar
 
 | **Campo** | **Descripción** |
 |---|---|
@@ -322,7 +322,7 @@
 
 ---
 
-### RF–11 — Gestión de Disputas y Mediación
+### RF–11 — Gestionar Disputas y Mediación
 
 | **Campo** | **Descripción** |
 |---|---|
@@ -346,7 +346,7 @@
 
 ---
 
-### RF–12 — Verificación de Identidad (KYC)
+### RF–12 — Verificar Identidad (KYC)
 
 | **Campo** | **Descripción** |
 |---|---|
@@ -370,7 +370,7 @@
 
 ---
 
-### RF–13 — Recuperación de Cuenta y Sesiones
+### RF–13 — Recuperar  Cuenta y Sesiones
 
 | **Campo** | **Descripción** |
 |---|---|
@@ -394,7 +394,7 @@
 
 ---
 
-### RF–14 — Sistema de Reputación y Badges
+### RF–14 — Sistematizar Reputación y Badges
 
 | **Campo** | **Descripción** |
 |---|---|
@@ -418,7 +418,7 @@
 
 ---
 
-### RF–15 — Panel Administrativo y Moderación
+### RF–15 —  Administrr y Moderar
 
 | **Campo** | **Descripción** |
 |---|---|
@@ -442,7 +442,7 @@
 
 ---
 
-### RF–16 — Reportes y Analítica
+### RF–16 — Reportar y Analizar
 
 | **Campo** | **Descripción** |
 |---|---|
@@ -466,7 +466,7 @@
 
 ---
 
-### RF–17 — Catálogo de Clases/Paquetes
+### RF–17 — Catalogar  Clases/Paquetes
 
 | **Campo** | **Descripción** |
 |---|---|
@@ -490,7 +490,7 @@
 
 ---
 
-### RF–18 — Membresías y Beneficios
+### RF–18 — gestionar  Beneficios
 
 | **Campo** | **Descripción** |
 |---|---|
@@ -538,7 +538,7 @@
 
 ---
 
-### RF–20 — Portabilidad de Datos del Usuario
+### RF–20 — Portar  Datos del Usuario
 
 | **Campo** | **Descripción** |
 |---|---|
