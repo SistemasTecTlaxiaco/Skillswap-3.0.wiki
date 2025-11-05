@@ -82,7 +82,7 @@
 
 ## 5.2 Requisitos Funcionales (RF)
 
-### RF–01 — Registrarse / Autenticarse
+### RF–01 — Registrar / Autenticar
 
 | **Campo** | **Descripción** |
 |---|---|
