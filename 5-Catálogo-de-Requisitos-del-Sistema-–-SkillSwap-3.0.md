@@ -200,6 +200,367 @@
 | **Estabilidad** | Alta |
 | **Comentarios** | Se registran referencias de liquidación y folio del certificado para auditoría. |
 ---
+## 5.2 Requisitos no Funcionales (RNF)
+
+### RNF–01 — Rendimiento
+
+| **Campo** | **Descripción** |
+|---|---|
+| **Versión** | 1.0 (2025-10-13) |
+| **Autores** | Equipo SkillSwap 3.0 |
+| **Fuentes** | PR6 – Métricas y rendimiento |
+| **Objetivos asociados** | • OBJ-11 Optimizar tiempos de respuesta |
+| **Requisitos asociados** | • Transversal a RF-01 … RF-20 |
+| **Descripción** | El sistema deberá responder eficientemente bajo concurrencia alta; login y búsqueda ≤ 3 s; generación de orden ≤ 5 s (P95). |
+| **Importancia** | Alta |
+| **Urgencia** | Media |
+| **Estado** | En desarrollo |
+| **Estabilidad** | Alta |
+| **Comentarios** | Monitoreo P95/P99 y SLAs por operación. |
+
+---
+
+### RNF–02 — Disponibilidad
+
+| **Campo** | **Descripción** |
+|---|---|
+| **Versión** | 1.0 (2025-10-13) |
+| **Autores** | Operaciones |
+| **Fuentes** | PR6 – Disponibilidad |
+| **Objetivos asociados** | • OBJ-12 Mantener disponibilidad 24/7 |
+| **Requisitos asociados** | • Observabilidad • DRP |
+| **Descripción** | Uptime mensual ≥ 99.5 % con conmutación automática entre zonas y ventanas de mantenimiento planificadas. |
+| **Importancia** | Alta |
+| **Urgencia** | Alta |
+| **Estado** | En desarrollo |
+| **Estabilidad** | Alta |
+| **Comentarios** | Alertamiento 24/7 y escalamiento por niveles. |
+
+---
+
+### RNF–03 — Seguridad y Privacidad
+
+| **Campo** | **Descripción** |
+|---|---|
+| **Versión** | 1.0 (2025-10-13) |
+| **Autores** | Seguridad |
+| **Fuentes** | OWASP • PR6 – Seguridad |
+| **Objetivos asociados** | • OBJ-13 Proteger datos y transacciones |
+| **Requisitos asociados** | • RI-01 • RI-05 |
+| **Descripción** | Cifrado TLS en tránsito y reposo, RBAC, gestión de sesiones y MFA opcional; revocación ≤ 5 s. |
+| **Importancia** | Alta |
+| **Urgencia** | Alta |
+| **Estado** | En desarrollo |
+| **Estabilidad** | Alta |
+| **Comentarios** | Cumplimiento RGPD/CCPA. |
+
+---
+
+### RNF–04 — Auditabilidad y Trazabilidad
+
+| **Campo** | **Descripción** |
+|---|---|
+| **Versión** | 1.0 (2025-10-13) |
+| **Autores** | Datos / DevOps |
+| **Fuentes** | PR6 – Auditoría |
+| **Objetivos asociados** | • OBJ-14 Registro verificable |
+| **Requisitos asociados** | • RI-05 Historial |
+| **Descripción** | Logs firmados con sellado de tiempo y correlación; consultas ≤ 2 s; retención ≥ 90 días. |
+| **Importancia** | Alta |
+| **Urgencia** | Media |
+| **Estado** | En desarrollo |
+| **Estabilidad** | Alta |
+| **Comentarios** | Protección contra alteración y colas de respaldo. |
+
+---
+
+### RNF–05 — Usabilidad y Accesibilidad
+
+| **Campo** | **Descripción** |
+|---|---|
+| **Versión** | 1.0 (2025-10-13) |
+| **Autores** | Frontend |
+| **Fuentes** | WCAG 2.1 |
+| **Objetivos asociados** | • OBJ-15 Accesibilidad para todos |
+| **Requisitos asociados** | • UI responsive |
+| **Descripción** | Interfaz intuitiva y adaptable; compatible con lectores de pantalla; LCP ≤ 2.5 s; TTI ≤ 3 s en 3G rápido. |
+| **Importancia** | Media |
+| **Urgencia** | Media |
+| **Estado** | En desarrollo |
+| **Estabilidad** | Alta |
+| **Comentarios** | Pruebas con NVDA y JAWS. |
+
+---
+
+### RNF–06 — Escalabilidad
+
+| **Campo** | **Descripción** |
+|---|---|
+| **Versión** | 1.0 (2025-10-28) |
+| **Autores** | Plataforma |
+| **Fuentes** | PR6 – Arquitectura |
+| **Objetivos asociados** | • OBJ-11 • OBJ-12 |
+| **Requisitos asociados** | • Microservicios / Auto-scaling |
+| **Descripción** | Escalado horizontal automático con degradación < 10 % ante picos ×10. |
+| **Importancia** | Alta |
+| **Urgencia** | Media |
+| **Estado** | Diseño |
+| **Estabilidad** | Alta |
+| **Comentarios** | Uso de Kubernetes y colas de mensajería. |
+
+---
+
+### RNF–07 — Resiliencia y DRP
+
+| **Campo** | **Descripción** |
+|---|---|
+| **Versión** | 1.0 (2025-10-28) |
+| **Autores** | Operaciones |
+| **Fuentes** | PR6 – Continuidad |
+| **Objetivos asociados** | • OBJ-12 • OBJ-14 |
+| **Requisitos asociados** | • Backups multi-región |
+| **Descripción** | RPO ≤ 15 min y RTO ≤ 1 h con pruebas trimestrales y replicación geográfica. |
+| **Importancia** | Alta |
+| **Urgencia** | Alta |
+| **Estado** | Diseño |
+| **Estabilidad** | Alta |
+| **Comentarios** | Procedimientos auditados anualmente. |
+
+---
+
+### RNF–08 — Observabilidad (Logs, Métricas, Trazas)
+
+| **Campo** | **Descripción** |
+|---|---|
+| **Versión** | 1.0 (2025-10-28) |
+| **Autores** | Datos / DevOps |
+| **Fuentes** | PR6 – Observabilidad |
+| **Objetivos asociados** | • OBJ-14 |
+| **Requisitos asociados** | • Retención 90 días |
+| **Descripción** | Dashboards en tiempo real con correlación de requests; latencia ≤ 5 s. |
+| **Importancia** | Alta |
+| **Urgencia** | Media |
+| **Estado** | En desarrollo |
+| **Estabilidad** | Alta |
+| **Comentarios** | KPIs P95/P99 visibles en paneles. |
+
+---
+
+### RNF–09 — Compatibilidad de Navegadores y Dispositivos
+
+| **Campo** | **Descripción** |
+|---|---|
+| **Versión** | 1.0 (2025-10-28) |
+| **Autores** | Frontend |
+| **Fuentes** | UI / QA |
+| **Objetivos asociados** | • OBJ-15 |
+| **Requisitos asociados** | • Responsive / Testing |
+| **Descripción** | Soporte a las 2 últimas versiones de navegadores principales y móviles; aviso de versión no soportada. |
+| **Importancia** | Media |
+| **Urgencia** | Media |
+| **Estado** | En desarrollo |
+| **Estabilidad** | Alta |
+| **Comentarios** | Probado en Chrome, Edge, Firefox y Safari. |
+
+---
+
+### RNF–10 — Portabilidad y Contenedorización
+
+| **Campo** | **Descripción** |
+|---|---|
+| **Versión** | 1.0 (2025-10-28) |
+| **Autores** | DevOps |
+| **Fuentes** | IaC / CI-CD |
+| **Objetivos asociados** | • OBJ-11 |
+| **Requisitos asociados** | • Pipelines CI/CD |
+| **Descripción** | Despliegue reproducible con contenedores e infraestructura como código; provisionamiento ≤ 30 min. |
+| **Importancia** | Media |
+| **Urgencia** | Media |
+| **Estado** | Diseño |
+| **Estabilidad** | Alta |
+| **Comentarios** | Staging≈Prod y versionado de infraestructura. |
+
+---
+
+### RNF–11 — Gestión de Claves y Secretos
+
+| **Campo** | **Descripción** |
+|---|---|
+| **Versión** | 1.0 (2025-10-28) |
+| **Autores** | Seguridad |
+| **Fuentes** | OWASP |
+| **Objetivos asociados** | • OBJ-13 |
+| **Requisitos asociados** | • Secret manager / HSM |
+| **Descripción** | Custodia de llaves (API, firma, cifrado) con rotación periódica y RBAC auditado. |
+| **Importancia** | Alta |
+| **Urgencia** | Alta |
+| **Estado** | Diseño |
+| **Estabilidad** | Alta |
+| **Comentarios** | Registro de uso y alertas de acceso. |
+
+---
+
+### RNF–12 — Protección contra Fraude y Abusos
+
+| **Campo** | **Descripción** |
+|---|---|
+| **Versión** | 1.0 (2025-10-28) |
+| **Autores** | Seguridad |
+| **Fuentes** | PR6 – Riesgos |
+| **Objetivos asociados** | • OBJ-13 • OBJ-14 |
+| **Requisitos asociados** | • Rate-limit • Blocklists |
+| **Descripción** | Detección de anomalías (multi-cuentas, spam, brigadas) con scoring de riesgo y revisión humana. |
+| **Importancia** | Alta |
+| **Urgencia** | Media |
+| **Estado** | Diseño |
+| **Estabilidad** | Media |
+| **Comentarios** | Métricas de falsos positivos. |
+
+---
+
+### RNF–13 — Mantenibilidad y Calidad de Código
+
+| **Campo** | **Descripción** |
+|---|---|
+| **Versión** | 1.0 (2025-10-28) |
+| **Autores** | Ingeniería |
+| **Fuentes** | DevEx |
+| **Objetivos asociados** | • OBJ-11 |
+| **Requisitos asociados** | • Linters • Pruebas |
+| **Descripción** | Código modular, probado y documentado; cobertura ≥ 70 %; MTTR < 1 día. |
+| **Importancia** | Media |
+| **Urgencia** | Media |
+| **Estado** | En desarrollo |
+| **Estabilidad** | Alta |
+| **Comentarios** | Revisiones de par obligatorias. |
+
+---
+
+### RNF–14 — Cumplimiento Legal y Privacidad
+
+| **Campo** | **Descripción** |
+|---|---|
+| **Versión** | 1.0 (2025-10-28) |
+| **Autores** | Legal |
+| **Fuentes** | RGPD / CCPA |
+| **Objetivos asociados** | • OBJ-13 |
+| **Requisitos asociados** | • DSR • Consentimiento |
+| **Descripción** | Adecuación normativa de datos y tratamiento; consentimiento granular y registro de propósitos. |
+| **Importancia** | Alta |
+| **Urgencia** | Alta |
+| **Estado** | Diseño |
+| **Estabilidad** | Alta |
+| **Comentarios** | DPIA cuando aplique. |
+
+---
+
+### RNF–15 — Retención y Ciclo de Vida de Datos
+
+| **Campo** | **Descripción** |
+|---|---|
+| **Versión** | 1.0 (2025-10-28) |
+| **Autores** | Datos |
+| **Fuentes** | PR6 – Retención |
+| **Objetivos asociados** | • OBJ-14 |
+| **Requisitos asociados** | • TTL por colección |
+| **Descripción** | Políticas de retención y borrado seguro por tipo de dato; registro de eliminación verificable. |
+| **Importancia** | Media |
+| **Urgencia** | Media |
+| **Estado** | Diseño |
+| **Estabilidad** | Alta |
+| **Comentarios** | Congelamiento de datos por disputa. |
+
+---
+
+### RNF–16 — Eficiencia y Costos (Green IT)
+
+| **Campo** | **Descripción** |
+|---|---|
+| **Versión** | 1.0 (2025-10-28) |
+| **Autores** | Operaciones |
+| **Fuentes** | FinOps |
+| **Objetivos asociados** | • OBJ-11 |
+| **Requisitos asociados** | • Presupuestos / KPIs |
+| **Descripción** | Optimización de cómputo y almacenamiento; coste por transacción objetivo y tareas off-peak. |
+| **Importancia** | Media |
+| **Urgencia** | Baja |
+| **Estado** | Diseño |
+| **Estabilidad** | Alta |
+| **Comentarios** | Alertas presupuestales. |
+
+---
+
+### RNF–17 — Seguridad de Sesiones y MFA
+
+| **Campo** | **Descripción** |
+|---|---|
+| **Versión** | 1.0 (2025-10-28) |
+| **Autores** | Seguridad |
+| **Fuentes** | OWASP |
+| **Objetivos asociados** | • OBJ-13 |
+| **Requisitos asociados** | • Cookies httpOnly/SameSite • Rotación |
+| **Descripción** | Protección de sesión, revocación, detección de anomalías y MFA (TOTP / WebAuthn). |
+| **Importancia** | Alta |
+| **Urgencia** | Alta |
+| **Estado** | En desarrollo |
+| **Estabilidad** | Alta |
+| **Comentarios** | Alertas de inicio de sesión. |
+
+---
+
+### RNF–18 — Rendimiento Frontend
+
+| **Campo** | **Descripción** |
+|---|---|
+| **Versión** | 1.0 (2025-10-28) |
+| **Autores** | Frontend |
+| **Fuentes** | Web Perf |
+| **Objetivos asociados** | • OBJ-11 • OBJ-15 |
+| **Requisitos asociados** | • Optimización / Assets |
+| **Descripción** | Carga rápida (LCP ≤ 2.5 s, TTI ≤ 3 s en 3G rápido); lazy-load y CDN de imágenes. |
+| **Importancia** | Media |
+| **Urgencia** | Media |
+| **Estado** | En desarrollo |
+| **Estabilidad** | Alta |
+| **Comentarios** | Seguimiento en dashboards de rendimiento. |
+
+---
+
+### RNF–19 — Integridad y Consistencia de Datos
+
+| **Campo** | **Descripción** |
+|---|---|
+| **Versión** | 1.0 (2025-10-28) |
+| **Autores** | Datos |
+| **Fuentes** | PR6 – Consistencia |
+| **Objetivos asociados** | • OBJ-14 |
+| **Requisitos asociados** | • Idempotencia • Sagas |
+| **Descripción** | Consistencia entre tokens, órdenes y certificados con colas exactly-once y compensaciones. |
+| **Importancia** | Alta |
+| **Urgencia** | Media |
+| **Estado** | Diseño |
+| **Estabilidad** | Alta |
+| **Comentarios** | Validaciones cruzadas. |
+
+---
+
+### RNF–20 — Documentación y API Pública
+
+| **Campo** | **Descripción** |
+|---|---|
+| **Versión** | 1.0 (2025-10-28) |
+| **Autores** | Plataforma |
+| **Fuentes** | PR6 – Documentación |
+| **Objetivos asociados** | • OBJ-11 • OBJ-14 |
+| **Requisitos asociados** | • OpenAPI • Versionado |
+| **Descripción** | El sistema deberá incluir un portal con documentación técnica para usuarios y desarrolladores, junto con una API pública con ejemplos, límites de uso y versionado. |
+| **Importancia** | Media |
+| **Urgencia** | Media |
+| **Estado** | Diseño |
+| **Estabilidad** | Alta |
+| **Comentarios** | Se deben ofrecer claves de sandbox y ejemplos de integración en distintos lenguajes. |
+
+---
 
 ### 5.2.3 Casos de uso del sistema — formato extendido
 
